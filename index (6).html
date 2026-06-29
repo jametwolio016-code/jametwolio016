@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator RPM Berbasis Cinta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cinta: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Sticky Matrix Table */
+        .sticky-col-1 { position: sticky; left: 0px; z-index: 10; background-color: inherit; border-right: 1px solid #e2e8f0; }
+        .sticky-col-2 { position: sticky; left: 48px; z-index: 10; background-color: inherit; border-right: 1px solid #e2e8f0; }
+        .sticky-col-3 { position: sticky; left: 248px; z-index: 10; background-color: inherit; border-right: 1px solid #e2e8f0; }
+        .sticky-col-4 { position: sticky; left: 368px; z-index: 10; background-color: inherit; border-right: 2px solid #cbd5e1; }
+        thead .sticky-col-1, thead .sticky-col-2, thead .sticky-col-3, thead .sticky-col-4 { z-index: 20; background-color: #f8fafc; }
+        /* Dark Mode Global Overrides */
+        html.dark body { background-color: #0f172a; color: #f8fafc; }
+        html.dark .bg-white { background-color: #1e293b !important; border-color: #334155 !important; }
+        html.dark .bg-slate-50, html.dark .bg-cinta-50 { background-color: #0f172a !important; border-color: #334155 !important; }
+        html.dark .text-slate-800, html.dark .text-slate-700 { color: #f8fafc !important; }
+        html.dark .text-slate-600, html.dark .text-slate-500 { color: #cbd5e1 !important; }
+        html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300, html.dark .border-slate-800 { border-color: #334155 !important; }
+        html.dark input, html.dark textarea, html.dark select { background-color: #0f172a !important; color: #fff !important; border-color: #334155 !important; }
+        html.dark thead, html.dark .bg-slate-100 { background-color: #334155 !important; color: #fff !important; }
+        html.dark tr:hover { background-color: #334155 !important; }
+        html.dark .text-cinta-600, html.dark .text-cinta-700 { color: #60a5fa !important; }
+        html.dark .bg-cinta-600 { background-color: #2563eb !important; }
+        html.dark .hover\:bg-cinta-700:hover { background-color: #1d4ed8 !important; }
+        /* Print CSS */
+        @media print {
+            .no-print { display: none !important; }
+            @page { size: A4; margin: 1.5cm; }
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact; }
+            table, th, td { border: 1px solid black !important; border-collapse: collapse !important; }
+            th { background-color: #f3f4f6 !important; }
+            #app-sidebar { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans h-screen flex flex-col overflow-hidden transition-colors duration-200">
+
+    <div id="login-view" class="absolute inset-0 z-50 bg-slate-50 flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md fade-in border border-slate-200">
+            <div class="text-center mb-8">
+                <div class="inline-block p-4 bg-cinta-100 rounded-full mb-4">
+                    <img id="login-logo-img" src="" alt="Logo" class="h-14 w-auto mx-auto hidden object-contain">
+                    <svg id="login-logo-svg" xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-cinta-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">Generator RPM</h1>
+                <p class="text-sm text-cinta-600 font-medium">Pembelajaran Mendalam Berbasis Cinta</p>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">by Mudaris Wolio</p>
+            </div>
+            <form id="login-form" class="space-y-5">
+                <div id="login-error" class="hidden bg-red-100 text-red-600 p-3 rounded-lg text-sm text-center">Username atau password salah!</div>
+                <div><label class="block text-sm font-medium text-slate-700 mb-1">Username</label><input type="text" id="username" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cinta-500 outline-none transition-colors" placeholder="Masukkan username" required></div>
+                <div><label class="block text-sm font-medium text-slate-700 mb-1">Password</label><input type="password" id="password" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cinta-500 outline-none transition-colors" placeholder="Masukkan password" required></div>
+                <button type="submit" class="w-full bg-cinta-600 hover:bg-cinta-700 text-white font-semibold py-2.5 rounded-lg transition-colors shadow-md hover:shadow-lg">Login</button>
+            </form>
+            </div>
+    </div>
+
+    <div id="main-app" class="hidden flex-1 flex h-screen overflow-hidden fade-in">
+        
+        <aside id="app-sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col absolute md:relative z-40 h-full transition-transform transform -translate-x-full md:translate-x-0 shadow-lg md:shadow-none no-print">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img id="sidebar-logo-img" src="" alt="Logo" class="h-8 w-auto hidden object-contain">
+                    <svg id="sidebar-logo-svg" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cinta-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                    <div>
+                        <h1 class="font-bold text-slate-800 leading-tight">Gen RPM</h1>
+                        <p class="text-[10px] text-cinta-600 font-semibold">Berbasis Cinta</p>
+                        <p class="text-[10px] text-slate-400 dark:text-slate-500">by Mudaris Wolio</p>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('app-sidebar').classList.add('-translate-x-full')" class="md:hidden text-slate-500 hover:text-slate-800 font-bold text-xl">&times;</button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-3 space-y-1 hidden" id="sidebar-menu-guru">
+                <button onclick="switchTab('dashboard')" id="sb-btn-dashboard" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>Dashboard</span></button>
+                <button onclick="switchTab('ekstraksi')" id="sb-btn-ekstraksi" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>1. Ekstraksi CP</span> <span id="ind-cp" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('integrasi')" id="sb-btn-integrasi" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>2. Integrasi Panca Cinta</span> <span id="ind-integrasi" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('tpatp')" id="sb-btn-tpatp" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>3. TP & ATP</span> <span id="ind-tpatp" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('prota')" id="sb-btn-prota" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>4. PROTA</span> <span id="ind-prota" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('prosem')" id="sb-btn-prosem" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>5. PROSEM</span> <span id="ind-prosem" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('kktp')" id="sb-btn-kktp" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>6. KKTP</span> <span id="ind-kktp" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('rpm')" id="sb-btn-rpm" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors"><span>7. Modul Ajar / RPM</span> <span id="ind-rpm" class="text-green-600 font-bold text-xs"></span></button>
+                <button onclick="switchTab('riwayat')" id="sb-btn-riwayat" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 flex justify-between items-center text-slate-700 transition-colors mt-4 border-t border-slate-200 pt-3"><span class="flex items-center gap-2">Riwayat Aktivitas & API</span></button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-3 space-y-1 hidden" id="sidebar-menu-admin">
+                <button onclick="switchTabAdmin('akun')" id="sb-admin-akun" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium bg-cinta-50 text-cinta-700 border-l-4 border-cinta-500 transition-colors">Kelola Akun Guru</button>
+                <button onclick="switchTabAdmin('logo')" id="sb-admin-logo" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 text-slate-700 transition-colors">Pengaturan Logo</button>
+                <button onclick="switchTabAdmin('cp')" id="sb-admin-cp" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 text-slate-700 transition-colors">Template CP</button>
+                <button onclick="switchTabAdmin('panca')" id="sb-admin-panca" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 text-slate-700 transition-colors">Template Panca Cinta</button>
+                <button onclick="switchTabAdmin('ppa')" id="sb-admin-ppa" class="w-full text-left px-3 py-2.5 rounded-md text-sm font-medium hover:bg-slate-100 text-slate-700 transition-colors">Template PPA</button>
+            </div>
+
+            <div class="p-4 border-t border-slate-200">
+                <div class="mb-3 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-cinta-100 flex items-center justify-center text-cinta-600 font-bold text-xs" id="user-avatar-initial">U</div>
+                    <div><div id="user-display-name" class="text-sm font-bold text-slate-800 leading-tight">Nama User</div><div id="user-display-role" class="text-[10px] text-cinta-600 uppercase tracking-wider font-semibold">Role</div></div>
+                </div>
+                <button id="btn-logout" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-md text-sm font-medium transition-colors text-center border border-slate-200">Logout</button>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+            <nav class="bg-white shadow-sm border-b border-slate-200 z-30 no-print">
+                <div class="px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between h-16 items-center">
+                        <div class="flex items-center gap-3">
+                            <button onclick="document.getElementById('app-sidebar').classList.toggle('-translate-x-full')" class="text-slate-500 hover:text-slate-800 focus:outline-none bg-slate-100 p-2 rounded md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+                            <span class="font-bold text-lg text-slate-800" id="top-nav-title">Sistem RPM</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button id="btn-theme-toggle" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors" title="Toggle Tema Gelap/Terang">🌙</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="flex-1 overflow-y-auto w-full p-4 sm:p-6 lg:p-8">
+            
+                <div id="admin-view" class="hidden h-full flex-col fade-in">
+                    
+                    <div id="admin-tab-akun" class="space-y-6 fade-in">
+                        <div class="border-b pb-4"><h2 class="text-2xl font-bold text-slate-800">Kelola Akun Guru</h2></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-4">Tambah Akun Guru Baru</h3>
+                            <form id="form-akun" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium mb-1">Nama Lengkap</label><input type="text" id="input-akun-nama" class="w-full border rounded px-3 py-2 text-sm outline-none" required></div>
+                                    <div><label class="block text-sm font-medium mb-1">Mata Pelajaran (Opsional)</label><input type="text" id="input-akun-mapel" class="w-full border rounded px-3 py-2 text-sm outline-none"></div>
+                                    <div><label class="block text-sm font-medium mb-1">Username</label><input type="text" id="input-akun-user" class="w-full border rounded px-3 py-2 text-sm outline-none" required></div>
+                                    <div><label class="block text-sm font-medium mb-1">Password</label><input type="text" id="input-akun-pass" class="w-full border rounded px-3 py-2 text-sm outline-none" required></div>
+                                </div>
+                                <div class="flex justify-end"><button type="submit" class="bg-cinta-600 hover:bg-cinta-700 text-white font-medium py-2 px-6 rounded-lg text-sm">Tambah Akun</button></div>
+                            </form>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-4">Daftar Akun Guru</h3>
+                            <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-sm"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold text-center w-10">No</th><th class="py-2.5 px-3 font-semibold">Nama Lengkap</th><th class="py-2.5 px-3 font-semibold">Username</th><th class="py-2.5 px-3 font-semibold">Password</th><th class="py-2.5 px-3 font-semibold">Mata Pelajaran</th><th class="py-2.5 px-3 font-semibold text-center w-16">Aksi</th></tr></thead><tbody id="table-akun-body" class="divide-y divide-slate-100 bg-white"></tbody></table></div>
+                        </div>
+                    </div>
+
+                    <div id="admin-tab-logo" class="hidden space-y-6 fade-in">
+                        <div class="border-b pb-4"><h2 class="text-2xl font-bold text-slate-800">Pengaturan Logo</h2></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <div class="flex flex-col md:flex-row items-center gap-6">
+                                <div class="w-24 h-24 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center bg-slate-50 overflow-hidden relative"><img id="admin-logo-preview" src="" alt="Preview" class="w-full h-full object-contain hidden p-1"><span id="admin-logo-placeholder" class="text-xs text-slate-400 text-center">Belum ada logo</span></div>
+                                <div class="flex-1 space-y-3 w-full"><label class="block text-sm font-medium text-slate-700">Upload Logo Baru (PNG/JPG)</label><input type="file" id="input-logo-upload" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-cinta-50 file:text-cinta-700 hover:file:bg-cinta-100 cursor-pointer"><button id="btn-hapus-logo" class="text-xs text-red-500 hover:text-red-700 font-semibold hidden bg-red-50 px-2 py-1 rounded">Hapus Logo Saat Ini</button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="admin-tab-cp" class="hidden space-y-6 fade-in">
+                        <div class="border-b pb-4"><h2 class="text-2xl font-bold text-slate-800">Template CP</h2></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-4">Tambah Template Capaian Pembelajaran (CP)</h3>
+                            <form id="form-cp" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div><label class="block text-sm font-medium text-slate-700 mb-1">Mata Pelajaran</label><input type="text" id="input-mapel" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none text-sm" required></div>
+                                    <div><label class="block text-sm font-medium text-slate-700 mb-1">Fase</label><select id="input-fase" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none text-sm" required><option value="" disabled selected>Pilih Fase</option><option value="A">A (SD 1-2)</option><option value="B">B (SD 3-4)</option><option value="C">C (SD 5-6)</option><option value="D">D (SMP)</option><option value="E">E (SMA 10)</option><option value="F">F (SMA 11-12)</option></select></div>
+                                </div>
+                                <div><label class="block text-sm font-medium text-slate-700 mb-1">CP Umum (Keseluruhan)</label><textarea id="input-cp-umum" rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none resize-none text-sm" placeholder="Teks CP secara umum..."></textarea></div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Input Elemen CP</label>
+                                    <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                        <table class="w-full text-left text-sm border-collapse">
+                                            <thead class="bg-slate-50 border-b">
+                                                <tr>
+                                                    <th class="py-2 px-3 font-medium w-1/4">Elemen</th>
+                                                    <th class="py-2 px-3 font-medium w-3/4">Deskripsi CP</th>
+                                                    <th class="py-2 px-3 text-center">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-cp-table-body">
+                                                <tr class="border-b">
+                                                    <td class="p-2"><input type="text" class="admin-input-elemen w-full border rounded px-2 py-1 outline-none text-sm" placeholder="Elemen 1"></td>
+                                                    <td class="p-2"><textarea class="admin-input-deskripsi w-full border rounded px-2 py-1 outline-none text-sm resize-none" rows="2" placeholder="Deskripsi..."></textarea></td>
+                                                    <td class="p-2 text-center"><button type="button" class="btn-hapus-baris-admin text-red-500 font-bold hover:text-red-700">&times;</button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <button type="button" id="btn-tambah-baris-admin" class="mt-3 text-sm text-blue-600 hover:text-blue-700 font-semibold flex items-center gap-1">+ Tambah Baris</button>
+                                </div>
+
+                                <div class="flex justify-end"><button type="submit" class="bg-cinta-600 hover:bg-cinta-700 text-white font-medium py-2 px-6 rounded-lg text-sm">Simpan Template</button></div>
+                            </form>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 overflow-hidden"><h3 class="text-lg font-semibold text-slate-800 mb-4">Daftar Template CP</h3><div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-1/5">Mapel & Fase</th><th class="py-2.5 px-3 font-semibold w-2/5">CP Umum</th><th class="py-2.5 px-3 font-semibold w-2/5">Elemen CP</th><th class="py-2.5 px-3 font-semibold text-center w-10">Aksi</th></tr></thead><tbody id="table-cp-body" class="divide-y divide-slate-100"></tbody></table><div id="empty-state-cp" class="hidden py-8 text-center text-slate-500 text-sm">Belum ada template.</div></div></div>
+                    </div>
+
+                    <div id="admin-tab-panca" class="hidden space-y-6 fade-in">
+                        <div class="border-b pb-4"><h2 class="text-2xl font-bold text-slate-800">Template Panca Cinta</h2></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-4">Tambah Template Panca Cinta</h3>
+                            <form id="form-panca" class="space-y-4">
+                                <div><label class="block text-sm font-medium text-slate-700 mb-1">Nama Template</label><input type="text" id="input-nama-panca" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none text-sm" required></div>
+                                <div><label class="block text-sm font-medium text-slate-700 mb-1">Isi Panduan</label><textarea id="input-isi-panca" rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none resize-none text-sm" required></textarea></div>
+                                <div class="flex justify-end"><button type="submit" class="bg-cinta-600 hover:bg-cinta-700 text-white font-medium py-2 px-6 rounded-lg text-sm">Simpan Template</button></div>
+                            </form>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-1/4">Nama Template</th><th class="py-2.5 px-3 font-semibold w-2/4">Isi Panduan</th><th class="py-2.5 px-3 font-semibold text-center w-10">Aksi</th></tr></thead><tbody id="table-panca-body" class="divide-y divide-slate-100"></tbody></table><div id="empty-state-panca" class="hidden py-8 text-center text-slate-500 text-sm">Belum ada template.</div></div></div>
+                    </div>
+
+                    <div id="admin-tab-ppa" class="hidden space-y-6 fade-in">
+                        <div class="border-b pb-4"><h2 class="text-2xl font-bold text-slate-800">Template PPA</h2></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                            <h3 class="text-lg font-semibold text-slate-800 mb-4">Tambah Template Panduan PPA</h3>
+                            <form id="form-ppa" class="space-y-4">
+                                <div><label class="block text-sm font-medium text-slate-700 mb-1">Nama Template</label><input type="text" id="input-nama-ppa" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none text-sm" required></div>
+                                <div><label class="block text-sm font-medium text-slate-700 mb-1">Isi Panduan PPA</label><textarea id="input-isi-ppa" rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none resize-none text-sm" required></textarea></div>
+                                <div class="flex justify-end"><button type="submit" class="bg-cinta-600 hover:bg-cinta-700 text-white font-medium py-2 px-6 rounded-lg text-sm">Simpan Template</button></div>
+                            </form>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-1/4">Nama Template</th><th class="py-2.5 px-3 font-semibold w-2/4">Isi Panduan PPA</th><th class="py-2.5 px-3 font-semibold text-center w-10">Aksi</th></tr></thead><tbody id="table-ppa-body" class="divide-y divide-slate-100"></tbody></table><div id="empty-state-ppa" class="hidden py-8 text-center text-slate-500 text-sm">Belum ada template.</div></div></div>
+                    </div>
+                </div>
+
+                <div id="guru-view" class="hidden space-y-6 fade-in">
+                    
+                    <div id="tab-dashboard" class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 fade-in hidden">
+                        <div class="text-center max-w-2xl mx-auto py-10">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                            </div>
+                            <h2 class="text-3xl font-bold text-slate-800 mb-4">Selamat Datang, <span id="guru-dashboard-name" class="text-blue-600">Guru</span>!</h2>
+                            <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                                Mari bersama-sama menyusun <strong class="text-blue-700">Rencana Pembelajaran Mendalam (RPM) - Kurikulum Berbasis Cinta</strong>. 
+                            </p>
+                            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-lg p-6 italic text-blue-800 shadow-sm">
+                                "Buktikan dedikasi Anda dengan penuh cinta. Karena mengajar dari hati, akan selalu sampai ke hati."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-ekstraksi" class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hidden">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">1. Ekstraksi Capaian Pembelajaran (CP)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                            <div><label class="block text-sm font-medium mb-1">Mata Pelajaran</label><input type="text" id="guru-mapel" class="w-full px-4 py-2 border rounded-lg outline-none text-sm"></div>
+                            <div><label class="block text-sm font-medium mb-1">Fase</label><select id="guru-fase" class="w-full px-4 py-2 border rounded-lg outline-none text-sm"><option value="" disabled selected>Pilih Fase</option><option value="A">A (SD 1-2)</option><option value="B">B (SD 3-4)</option><option value="C">C (SD 5-6)</option><option value="D">D (SMP)</option><option value="E">E (SMA 10)</option><option value="F">F (SMA 11-12)</option></select></div>
+                        </div>
+                        <div class="mb-5"><label class="block text-sm font-medium mb-2">Sumber CP</label><div class="flex gap-6"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-cp" value="template" class="text-cinta-600 focus:ring-cinta-500 w-4 h-4" checked><span class="text-sm font-medium">Gunakan Template Admin</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-cp" value="manual" class="text-cinta-600 focus:ring-cinta-500 w-4 h-4"><span class="text-sm font-medium">Input Manual</span></label></div></div>
+                        
+                        <div id="ui-template-cp" class="mb-5 bg-slate-50 p-4 rounded-lg border border-slate-200"><label class="block text-sm font-medium mb-1">Pilih Template CP (Sesuai Mapel & Fase)</label><select id="select-template-cp" class="w-full px-4 py-2 border rounded-lg text-sm bg-white"></select></div>
+                        <div id="ui-manual-cp" class="mb-5 hidden">
+                            <div class="mb-4"><label class="block text-sm font-medium mb-1">CP Umum (Deskripsi Keseluruhan CP)</label><textarea id="guru-cp-umum" rows="3" class="w-full px-3 py-2 border rounded-lg outline-none resize-none text-sm" placeholder="Teks CP secara umum..."></textarea></div>
+                            <label class="block text-sm font-medium mb-2">Input Elemen CP Manual</label><div class="border rounded-lg overflow-hidden"><table class="w-full text-left text-sm border-collapse"><thead class="bg-slate-50 border-b"><tr><th class="py-2 px-3 font-medium w-1/4">Elemen</th><th class="py-2 px-3 font-medium w-3/4">Deskripsi CP</th><th class="py-2 px-3 text-center">Aksi</th></tr></thead><tbody id="manual-cp-body"><tr class="border-b"><td class="p-2"><input type="text" class="input-elemen w-full border rounded px-2 py-1 outline-none text-sm"></td><td class="p-2"><textarea class="input-deskripsi w-full border rounded px-2 py-1 outline-none text-sm resize-none" rows="2"></textarea></td><td class="p-2 text-center"><button type="button" class="btn-hapus-baris text-red-500 font-bold">&times;</button></td></tr></tbody></table></div><button type="button" id="btn-tambah-baris" class="mt-3 text-sm text-cinta-600 font-semibold">+ Tambah Baris</button>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-5"><div id="generate-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-cp" class="ml-auto bg-cinta-600 hover:bg-cinta-700 text-white font-semibold py-2.5 px-6 rounded-lg text-sm shadow">Generate CP Lengkap</button></div>
+
+                        <div id="result-container" class="hidden mt-8 border-t border-slate-200 pt-6">
+                            <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                <h4 class="font-bold text-slate-800 text-lg">Hasil Ekstraksi CP</h4>
+                                <div class="flex gap-2 no-print flex-wrap">
+                                    <button onclick="salinTabelRapi('table-cp-export', this)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                    <button onclick="downloadWord('table-cp-export', 'CP_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                    <button onclick="downloadExcel('table-cp-export', 'CP_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto border border-slate-200 rounded-lg"><table id="table-cp-export" class="w-full text-left text-sm whitespace-nowrap md:whitespace-normal"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-12">No</th><th class="py-2.5 px-3 font-semibold min-w-[120px]">Elemen</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Capaian Pembelajaran</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Materi Esensial</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Kompetensi</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Rumusan Tujuan</th></tr></thead><tbody id="table-hasil-body" class="divide-y divide-slate-100 bg-white"></tbody></table></div>
+                        </div>
+                    </div>
+
+                    <div id="tab-integrasi" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">2. Integrasi Panca Cinta & Profil Lulusan</h3>
+                        <div id="integrasi-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Data dari Menu <strong>1. Ekstraksi CP</strong> belum tersedia. Anda tetap bisa melanjutkan secara manual.</p></div></div>
+                        <div id="integrasi-form-container">
+                            <div class="mb-6"><label class="block text-sm font-medium mb-2">Preview Data CP Tersimpan</label><div class="max-h-40 overflow-y-auto border rounded-lg"><table class="w-full text-left text-xs bg-slate-50"><thead class="bg-slate-100 sticky top-0"><tr><th class="p-2 font-medium">Elemen</th><th class="p-2 font-medium">Capaian Pembelajaran</th></tr></thead><tbody id="preview-cp-body" class="divide-y bg-white"></tbody></table></div></div>
+                            <div class="mb-5"><label class="block text-sm font-medium mb-2">Sumber Panduan Panca Cinta</label><div class="flex gap-6"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-panca" value="template" class="text-cinta-600 w-4 h-4" checked><span class="text-sm">Gunakan Template Admin</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-panca" value="manual" class="text-cinta-600 w-4 h-4"><span class="text-sm">Input Manual</span></label></div></div>
+                            <div id="ui-template-panca" class="mb-5 bg-slate-50 p-4 rounded-lg border"><select id="select-template-panca" class="w-full px-4 py-2 border rounded-lg text-sm bg-white"></select></div>
+                            <div id="ui-manual-panca" class="mb-5 hidden"><textarea id="input-manual-panca" rows="4" class="w-full px-4 py-2 border rounded-lg outline-none resize-none text-sm" placeholder="Masukkan panduan manual..."></textarea></div>
+                            <div class="flex justify-between items-center border-t pt-5"><div id="integrasi-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-integrasi" class="ml-auto bg-cinta-600 hover:bg-cinta-700 text-white font-semibold py-2.5 px-6 rounded-lg text-sm">Generate Integrasi</button></div>
+
+                            <div id="result-integrasi-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                    <h4 class="font-bold text-slate-800 text-lg">Hasil Integrasi Panca Cinta</h4>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang" class="bg-white border px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('table-integrasi-export', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                        <button onclick="downloadWord('table-integrasi-export', 'Integrasi_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadExcel('table-integrasi-export', 'Integrasi_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto border rounded-lg"><table id="table-integrasi-export" class="w-full text-left text-sm whitespace-nowrap md:whitespace-normal"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-12">No</th><th class="py-2.5 px-3 font-semibold min-w-[120px]">Elemen</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Capaian Pembelajaran</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Materi Esensial</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Dimensi Lulusan</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Nilai Panca Cinta</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Catatan Integrasi</th></tr></thead><tbody id="table-integrasi-body" class="divide-y divide-slate-100 bg-white"></tbody></table></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-tpatp" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">3. Tujuan Pembelajaran (TP) & ATP</h3>
+                        <div id="tpatp-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Data dari Menu <strong>2. Integrasi</strong> belum tersedia. Anda tetap bisa melanjutkan manual jika perlu.</p></div></div>
+                        <div id="tpatp-form-container">
+                            <div class="mb-6"><label class="block text-sm font-medium mb-2">Preview CP Terintegrasi</label><div class="max-h-40 overflow-y-auto border rounded-lg"><table class="w-full text-left text-xs bg-slate-50"><thead class="bg-slate-100 sticky top-0"><tr><th class="p-2 font-medium w-1/4">Elemen</th><th class="p-2 font-medium w-1/2">Capaian Pembelajaran</th><th class="p-2 font-medium w-1/4">Nilai Panca Cinta</th></tr></thead><tbody id="preview-terintegrasi-body" class="bg-white"></tbody></table></div></div>
+                            <div class="bg-slate-50 p-5 rounded-lg border mb-6">
+                                <h4 class="font-semibold text-sm mb-4">Konteks Sekolah & Rombel</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="form-konteks">
+                                    <div><label class="block text-xs font-medium mb-1">Satuan Pendidikan</label><input type="text" id="input-sekolah" class="w-full border rounded px-3 py-2 text-sm req-tpatp"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Kota/Kabupaten</label><input type="text" id="input-kota" class="w-full border rounded px-3 py-2 text-sm req-tpatp"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Provinsi</label><input type="text" id="input-provinsi" class="w-full border rounded px-3 py-2 text-sm req-tpatp"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Kelas</label><input type="text" id="input-kelas" class="w-full border rounded px-3 py-2 text-sm req-tpatp"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Semester</label><select id="input-semester" class="w-full border rounded px-3 py-2 text-sm req-tpatp"><option value="" disabled selected>Pilih</option><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
+                                    <div><label class="block text-xs font-medium mb-1">Tahun Ajaran</label><input type="text" id="input-tahun-ajaran" class="w-full border rounded px-3 py-2 text-sm req-tpatp"></div>
+                                </div>
+                            </div>
+                            <div class="mb-5"><label class="block text-sm font-medium mb-2">Sumber Panduan PPA</label><div class="flex gap-6"><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-ppa" value="template" class="text-cinta-600 w-4 h-4 req-radio-tpatp" checked><span class="text-sm">Gunakan Template Admin</span></label><label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sumber-ppa" value="manual" class="text-cinta-600 w-4 h-4 req-radio-tpatp"><span class="text-sm">Input Manual</span></label></div></div>
+                            <div id="ui-template-ppa" class="mb-5 bg-slate-50 p-4 rounded-lg border"><select id="select-template-ppa" class="w-full px-4 py-2 border rounded-lg text-sm bg-white"></select></div>
+                            <div id="ui-manual-ppa" class="mb-5 hidden"><textarea id="input-manual-ppa" rows="4" class="w-full px-4 py-2 border rounded-lg outline-none resize-none text-sm" placeholder="Masukkan PPA manual..."></textarea></div>
+                            <div class="flex justify-between items-center border-t pt-5"><div id="tpatp-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-tpatp" disabled class="ml-auto bg-cinta-600 hover:bg-cinta-700 disabled:bg-slate-300 text-white font-semibold py-2.5 px-6 rounded-lg text-sm">Generate TP & ATP</button></div>
+
+                            <div id="result-tpatp-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-end mb-4 flex-wrap gap-2">
+                                    <div><h4 class="font-bold text-slate-800 text-lg">Hasil TP & ATP</h4><div class="flex gap-4 mt-1"><span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold" id="summary-total-tp">Total TP: 0</span><span class="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-semibold" id="summary-total-jp">Total JP: 0</span></div></div>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang-tpatp" class="bg-white border px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('table-tpatp-export', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                        <button onclick="downloadWord('table-tpatp-export', 'ATP_Kls'+(document.getElementById('input-kelas').value||'X')+'_Smt'+(document.getElementById('input-semester').value||'X'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadExcel('table-tpatp-export', 'ATP_Kls'+(document.getElementById('input-kelas').value||'X')+'_Smt'+(document.getElementById('input-semester').value||'X'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto border rounded-lg"><table id="table-tpatp-export" class="w-full text-left text-sm whitespace-nowrap min-w-[1200px]"><thead class="bg-slate-50 border-b"><tr><th class="py-2.5 px-3 font-semibold w-10">No</th><th class="py-2.5 px-3 font-semibold min-w-[80px]">Seq</th><th class="py-2.5 px-3 font-semibold min-w-[100px]">Kode TP</th><th class="py-2.5 px-3 font-semibold min-w-[300px]">Tujuan Pembelajaran</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Dimensi Lulusan</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">Nilai Panca Cinta</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Materi Pokok</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Praktik Pedagogis</th><th class="py-2.5 px-3 font-semibold min-w-[80px]">Alokasi JP</th></tr></thead><tbody id="table-tpatp-body" class="divide-y divide-slate-100 bg-white"></tbody></table></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-prota" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">4. Program Tahunan (PROTA)</h3>
+                        <div id="prota-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Data ATP belum tersedia. Sebaiknya kerjakan Menu 3 dulu, atau lanjut isi manual.</p></div></div>
+                        <div id="prota-form-container">
+                            <div class="mb-6"><label class="block text-sm font-medium mb-2">Preview ATP</label><div class="max-h-40 overflow-y-auto border rounded-lg"><table class="w-full text-left text-xs bg-slate-50"><thead class="bg-slate-100 sticky top-0"><tr><th class="p-2 font-medium w-16">Kode</th><th class="p-2 font-medium w-2/5">TP</th><th class="p-2 font-medium w-2/5">Materi</th><th class="p-2 font-medium w-16 text-center">JP</th></tr></thead><tbody id="preview-atp-body" class="bg-white"></tbody></table></div></div>
+                            <div class="bg-slate-50 p-5 rounded-lg border mb-6">
+                                <h4 class="font-semibold text-sm mb-4">Hari Efektif per Bulan & Alokasi Waktu</h4>
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div><div class="grid grid-cols-3 gap-3">
+                                        <div><label class="text-xs">Juli</label><input type="number" min="0" id="input-bulan-jul" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Agustus</label><input type="number" min="0" id="input-bulan-agu" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">September</label><input type="number" min="0" id="input-bulan-sep" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Oktober</label><input type="number" min="0" id="input-bulan-okt" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">November</label><input type="number" min="0" id="input-bulan-nov" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Desember</label><input type="number" min="0" id="input-bulan-des" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Januari</label><input type="number" min="0" id="input-bulan-jan" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Februari</label><input type="number" min="0" id="input-bulan-feb" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Maret</label><input type="number" min="0" id="input-bulan-mar" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">April</label><input type="number" min="0" id="input-bulan-apr" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Mei</label><input type="number" min="0" id="input-bulan-mei" class="w-full border rounded px-2 py-1 text-sm req-prota"></div><div><label class="text-xs">Juni</label><input type="number" min="0" id="input-bulan-jun" class="w-full border rounded px-2 py-1 text-sm req-prota"></div>
+                                    </div></div>
+                                    <div class="flex flex-col space-y-4">
+                                        <div class="space-y-3 bg-white p-4 border rounded"><div class="flex justify-between items-center"><label class="text-sm">Smt 1 (Jul-Des)</label><input type="number" id="input-total-smt1" class="w-20 border rounded text-center text-sm font-bold req-prota"></div><div class="flex justify-between items-center"><label class="text-sm">Smt 2 (Jan-Jun)</label><input type="number" id="input-total-smt2" class="w-20 border rounded text-center text-sm font-bold req-prota"></div></div>
+                                        <div class="grid grid-cols-2 gap-4"><div><label class="block text-xs mb-1">JP/Minggu</label><input type="number" id="input-jp-minggu" class="w-full border rounded px-3 py-2 text-sm req-prota"></div><div><label class="block text-xs mb-1">Durasi 1 JP</label><input type="number" id="input-durasi-jp" class="w-full border rounded px-3 py-2 text-sm req-prota"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center border-t pt-5"><div id="prota-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-prota" disabled class="ml-auto bg-cinta-600 hover:bg-cinta-700 disabled:bg-slate-300 text-white font-semibold py-2.5 px-6 rounded-lg text-sm">Generate PROTA</button></div>
+
+                            <div id="result-prota-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                    <h4 class="font-bold text-slate-800 text-lg">Hasil PROTA</h4>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang-prota" class="bg-white border px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('table-prota-export', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                        <button onclick="downloadWord('table-prota-export', 'PROTA_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadExcel('table-prota-export', 'PROTA_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto border rounded-lg"><table id="table-prota-export" class="w-full text-left text-sm whitespace-nowrap min-w-[900px] border-collapse"><thead class="bg-slate-100 border-b"><tr><th class="py-2.5 px-3 font-semibold text-center">No</th><th class="py-2.5 px-3 font-semibold text-center">Semester</th><th class="py-2.5 px-3 font-semibold text-center">Bulan</th><th class="py-2.5 px-3 font-semibold min-w-[250px]">Materi Pokok</th><th class="py-2.5 px-3 font-semibold min-w-[150px]">TP Terkait</th><th class="py-2.5 px-3 font-semibold text-center">Alokasi JP</th><th class="py-2.5 px-3 font-semibold min-w-[200px]">Keterangan</th></tr></thead><tbody id="table-prota-body" class="bg-white"></tbody></table></div>
+                                <div class="mt-6 flex flex-wrap gap-4 p-4 bg-blue-50 border rounded-lg"><div class="flex-1"><p class="text-xs uppercase">Semester 1</p><p class="text-lg font-bold" id="summary-prota-smt1">0 JP</p></div><div class="flex-1"><p class="text-xs uppercase">Semester 2</p><p class="text-lg font-bold" id="summary-prota-smt2">0 JP</p></div><div class="flex-1"><p class="text-xs uppercase">Utilisasi</p><p class="text-lg font-bold" id="summary-prota-util">0%</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-prosem" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">5. Program Semester (PROSEM)</h3>
+                        <div id="prosem-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Data PROTA belum tersedia. Sebaiknya kerjakan Menu 4 dulu.</p></div></div>
+                        <div id="prosem-form-container">
+                            <div class="mb-6"><label class="block text-sm font-medium mb-2">Preview PROTA</label><div class="max-h-40 overflow-y-auto border rounded-lg"><table class="w-full text-left text-xs bg-slate-50"><thead class="bg-slate-100 sticky top-0"><tr><th class="p-2 font-medium w-16">Smt</th><th class="p-2 font-medium w-1/4">Bulan</th><th class="p-2 font-medium w-1/2">Materi Pokok</th><th class="p-2 font-medium w-16 text-center">JP</th></tr></thead><tbody id="preview-prota-body" class="bg-white"></tbody></table></div></div>
+                            <div class="bg-slate-50 p-5 rounded-lg border mb-6 space-y-6">
+                                <div><h4 class="font-semibold text-sm mb-3">1. Pilih Semester</h4><select id="input-prosem-semester" class="w-full md:w-1/2 px-3 py-2 border rounded text-sm req-prosem"><option value="" disabled selected>Pilih...</option><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div>
+                                <div><h4 class="font-semibold text-sm mb-3">2. Tanggal & Hari Mengajar</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="flex gap-4"><div class="w-1/2"><label class="block text-xs font-medium mb-1">Mulai</label><input type="date" id="input-prosem-start" class="w-full px-3 py-2 border rounded text-sm req-prosem"></div><div class="w-1/2"><label class="block text-xs font-medium mb-1">Selesai</label><input type="date" id="input-prosem-end" class="w-full px-3 py-2 border rounded text-sm req-prosem"></div></div><div><label class="block text-xs font-medium mb-2">Hari Pelajaran</label><div class="flex flex-wrap gap-3" id="prosem-days-container"><label class="text-sm"><input type="checkbox" value="1" name="prosem-hari" class="req-prosem-hari text-cinta-500">Senin</label><label class="text-sm"><input type="checkbox" value="2" name="prosem-hari" class="req-prosem-hari text-cinta-500">Selasa</label><label class="text-sm"><input type="checkbox" value="3" name="prosem-hari" class="req-prosem-hari text-cinta-500">Rabu</label><label class="text-sm"><input type="checkbox" value="4" name="prosem-hari" class="req-prosem-hari text-cinta-500">Kamis</label><label class="text-sm"><input type="checkbox" value="5" name="prosem-hari" class="req-prosem-hari text-cinta-500">Jumat</label><label class="text-sm"><input type="checkbox" value="6" name="prosem-hari" class="req-prosem-hari text-cinta-500">Sabtu</label></div></div></div></div>
+                                <div><h4 class="font-semibold text-sm mb-3 flex justify-between"><span>3. Libur & Khusus</span><button type="button" id="btn-tambah-libur" class="text-xs text-cinta-600 bg-cinta-50 px-2 py-1 rounded">+ Tambah Baris</button></h4><div class="border rounded overflow-hidden"><table class="w-full text-left text-sm bg-white"><thead class="bg-slate-100 border-b"><tr><th class="p-2 w-1/4">Tgl Mulai</th><th class="p-2 w-1/4">Tgl Selesai</th><th class="p-2 w-2/4">Keterangan</th><th class="p-2 w-12">Aksi</th></tr></thead><tbody id="prosem-holiday-body"><tr class="holiday-row"><td class="p-1"><input type="date" class="h-start w-full border rounded px-2 py-1 text-xs"></td><td class="p-1"><input type="date" class="h-end w-full border rounded px-2 py-1 text-xs"></td><td class="p-1"><input type="text" class="h-desc w-full border rounded px-2 py-1 text-xs" placeholder="Cth: Libur"></td><td class="p-1 text-center"><button type="button" class="btn-hapus-libur text-red-500 font-bold">&times;</button></td></tr></tbody></table></div></div>
+                            </div>
+                            <div class="flex justify-between items-center border-t pt-5"><div id="prosem-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-prosem" disabled class="ml-auto bg-cinta-600 hover:bg-cinta-700 disabled:bg-slate-300 text-white font-semibold py-2.5 px-6 rounded-lg text-sm">Generate PROSEM</button></div>
+
+                            <div id="result-prosem-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                    <h4 class="font-bold text-slate-800 text-lg">Hasil PROSEM</h4>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang-prosem" class="bg-white border hover:bg-slate-50 px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('table-prosem-export', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                        <button onclick="downloadWord('table-prosem-export', 'PROSEM_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadExcel('table-prosem-export', 'PROSEM_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                    </div>
+                                </div>
+                                <div class="mb-6 flex flex-wrap gap-4 p-4 bg-purple-50 border rounded-lg"><div class="flex-1"><p class="text-xs uppercase">Minggu Efektif</p><p class="text-lg font-bold" id="summary-prosem-minggu">0</p></div><div class="flex-1"><p class="text-xs uppercase">Reguler</p><p class="text-lg font-bold" id="summary-prosem-reguler">0</p></div><div class="flex-1"><p class="text-xs uppercase">Khusus</p><p class="text-lg font-bold" id="summary-prosem-khusus">0</p></div></div>
+                                <div class="overflow-x-auto border rounded-lg" style="max-height: 60vh;"><table id="table-prosem-export" class="w-full text-left text-sm whitespace-nowrap min-w-max border-collapse"><thead id="prosem-thead"></thead><tbody id="prosem-tbody" class="bg-white"></tbody></table></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-kktp" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">6. Kriteria Ketercapaian (KKTP)</h3>
+                        <div id="kktp-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Data ATP belum ada. Sebaiknya isi Menu 3 dulu.</p></div></div>
+                        <div id="kktp-form-container">
+                            <div class="mb-6"><label class="block text-sm font-medium mb-2">Preview ATP</label><div class="max-h-40 overflow-y-auto border rounded-lg"><table class="w-full text-left text-xs bg-slate-50"><thead class="bg-slate-100 sticky top-0"><tr><th class="p-2 font-medium w-24">Kode</th><th class="p-2 font-medium">TP</th></tr></thead><tbody id="preview-atp-kktp-body" class="bg-white"></tbody></table></div></div>
+                            <div class="bg-slate-50 p-5 rounded-lg border mb-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div><h4 class="font-semibold text-sm mb-3">Jenis Asesmen</h4><div class="flex flex-col gap-2 bg-white p-3 border rounded"><label class="text-sm"><input type="checkbox" value="Tes Tertulis" class="req-kktp-asesmen"> Tertulis</label><label class="text-sm"><input type="checkbox" value="Tes Lisan" class="req-kktp-asesmen"> Lisan</label><label class="text-sm"><input type="checkbox" value="Observasi" class="req-kktp-asesmen"> Observasi</label><label class="text-sm"><input type="checkbox" value="Portofolio" class="req-kktp-asesmen"> Portofolio</label><label class="text-sm"><input type="checkbox" value="Proyek" class="req-kktp-asesmen"> Proyek</label><label class="text-sm"><input type="checkbox" value="Praktik" class="req-kktp-asesmen"> Praktik</label></div></div>
+                                <div><h4 class="font-semibold text-sm mb-3">Skala Penilaian</h4><select id="input-kktp-skala" class="w-full px-3 py-2 border rounded text-sm"><option value="Skala 0-100">Skala 0-100</option><option value="Skala 1-4">Skala 1-4</option><option value="Kualitatif">Kualitatif Saja</option></select></div>
+                            </div>
+                            <div class="flex justify-between items-center border-t pt-5"><div id="kktp-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-kktp" disabled class="ml-auto bg-cinta-600 hover:bg-cinta-700 text-white disabled:bg-slate-300 font-semibold py-2.5 px-6 rounded-lg text-sm">Generate KKTP</button></div>
+
+                            <div id="result-kktp-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                    <h4 class="font-bold text-slate-800 text-lg">Hasil KKTP</h4>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang-kktp" class="bg-white border px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('table-kktp-export', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Tabel Rapi</button>
+                                        <button onclick="downloadWord('table-kktp-export', 'KKTP_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadExcel('table-kktp-export', 'KKTP_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-green-100 text-green-700 px-3 py-1.5 rounded-md text-sm font-medium">Excel (.xls)</button>
+                                    </div>
+                                </div>
+                                <div id="table-kktp-export">
+                                    <div class="overflow-x-auto border rounded-lg mb-6"><table class="w-full text-left text-sm whitespace-nowrap min-w-[1200px] border-collapse"><thead class="bg-slate-100 border-b"><tr><th rowspan="2" class="py-2.5 px-3 font-semibold text-center border-r align-middle">No</th><th rowspan="2" class="py-2.5 px-3 font-semibold text-center border-r align-middle">Kode TP</th><th rowspan="2" class="py-2.5 px-3 font-semibold border-r align-middle">Tujuan Pembelajaran</th><th rowspan="2" class="py-2.5 px-3 font-semibold border-r align-middle">Indikator</th><th colspan="4" class="py-2.5 px-3 font-semibold text-center border-r border-b">Rubrik Level Kompetensi</th><th rowspan="2" class="py-2.5 px-3 font-semibold align-middle">Aspek Karakter</th></tr><tr><th class="py-2 px-2 font-semibold text-red-800 bg-red-100 border-r text-center">Belum Kompeten</th><th class="py-2 px-2 font-semibold text-yellow-800 bg-yellow-100 border-r text-center">Cukup Kompeten</th><th class="py-2 px-2 font-semibold text-green-800 bg-green-100 border-r text-center">Kompeten</th><th class="py-2 px-2 font-semibold text-blue-800 bg-blue-100 border-r text-center">Sangat Kompeten</th></tr></thead><tbody id="table-kktp-body" class="bg-white"></tbody></table></div>
+                                    <div class="bg-slate-50 border rounded-lg p-5"><h4 class="font-bold text-sm mb-3">Pedoman Penskoran</h4><div class="overflow-x-auto border rounded bg-white max-w-2xl mb-4"><table class="w-full text-left text-sm"><thead class="bg-slate-100 border-b"><tr><th class="p-2 border-r">Level</th><th class="p-2 border-r">Skala Kualitatif</th><th class="p-2">Skala Kuantitatif</th></tr></thead><tbody id="table-kktp-skor-body"></tbody></table></div><div class="bg-cinta-50 border p-3 rounded text-sm"><strong>Kriteria Ketuntasan: </strong> <span id="kktp-ketuntasan-text">-</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-rpm" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">7. Modul Ajar / RPM Berbasis Cinta</h3>
+                        <div id="rpm-empty-cp" class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg flex items-start gap-3 mb-5 hidden"><div><p class="font-semibold text-sm">Info Data Prasyarat</p><p class="text-sm mt-1">Selesaikan Menu 3 & 6 dulu untuk acuan utuh. Anda tetap bisa lanjut jika ingin mencoba.</p></div></div>
+
+                        <div id="rpm-form-container">
+                            <div class="mb-6 bg-slate-50 p-4 rounded-lg border"><h4 class="font-semibold text-sm mb-3">1. Pilih TP (dari ATP)</h4><div id="rpm-tp-container" class="space-y-2 max-h-40 overflow-y-auto bg-white p-2 border rounded"></div></div>
+                            <div class="mb-6 bg-slate-50 p-4 rounded-lg border">
+                                <h4 class="font-semibold text-sm mb-3">2. Identitas Modul & Pengesahan</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div><label class="block text-xs font-medium mb-1">Sekolah</label><input type="text" id="input-rpm-sekolah" class="req-rpm w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Mapel</label><input type="text" id="input-rpm-mapel" class="req-rpm w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Kelas/Smt</label><input type="text" id="input-rpm-kelas" class="req-rpm w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Alokasi Waktu</label><input type="text" id="input-rpm-waktu" class="req-rpm w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div class="md:col-span-2 border-t border-slate-200 mt-2 pt-3"></div>
+                                    <div class="hidden md:block border-t border-slate-200 mt-2 pt-3"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Nama Penyusun (Guru)</label><input type="text" id="input-rpm-penyusun" class="req-rpm w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div><label class="block text-xs font-medium mb-1">NIP Penyusun</label><input type="text" id="input-rpm-nip-penyusun" class="w-full border rounded px-3 py-2 text-sm" placeholder="Kosongkan jika tidak ada"></div>
+                                    <div class="hidden md:block"></div>
+                                    <div><label class="block text-xs font-medium mb-1">Nama Kepala Sekolah</label><input type="text" id="input-rpm-kepsek" class="w-full border rounded px-3 py-2 text-sm"></div>
+                                    <div><label class="block text-xs font-medium mb-1">NIP Kepala Sekolah</label><input type="text" id="input-rpm-nip-kepsek" class="w-full border rounded px-3 py-2 text-sm" placeholder="Kosongkan jika tidak ada"></div>
+                                </div>
+                            </div>
+                            <div class="mb-6 bg-slate-50 p-4 rounded-lg border"><h4 class="font-semibold text-sm mb-3">3. Pertemuan & Praktik Pedagogis</h4><div class="mb-4 flex items-center gap-3"><label class="text-xs font-medium">Jml Pertemuan:</label><input type="number" id="input-rpm-pertemuan" min="1" max="10" value="1" class="w-20 px-2 py-1 border rounded text-sm text-center"></div><div id="rpm-praktik-container" class="space-y-3 bg-white p-3 border rounded"></div></div>
+                            <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-6"><div class="bg-slate-50 p-4 rounded-lg border"><h4 class="font-semibold text-sm mb-3">4. Dimensi Profil Lulusan</h4><div class="flex flex-col gap-2 bg-white p-3 border rounded"><label class="text-sm"><input type="checkbox" value="Keimanan dan Ketakwaan" class="req-rpm-dpl"> Keimanan & Ketakwaan</label><label class="text-sm"><input type="checkbox" value="Kewargaan" class="req-rpm-dpl"> Kewargaan</label><label class="text-sm"><input type="checkbox" value="Penalaran Kritis" class="req-rpm-dpl"> Penalaran Kritis</label><label class="text-sm"><input type="checkbox" value="Kreativitas" class="req-rpm-dpl"> Kreativitas</label><label class="text-sm"><input type="checkbox" value="Kolaborasi" class="req-rpm-dpl"> Kolaborasi</label><label class="text-sm"><input type="checkbox" value="Kemandirian" class="req-rpm-dpl"> Kemandirian</label><label class="text-sm"><input type="checkbox" value="Kesehatan" class="req-rpm-dpl"> Kesehatan</label><label class="text-sm"><input type="checkbox" value="Komunikasi" class="req-rpm-dpl"> Komunikasi</label></div></div><div class="bg-slate-50 p-4 rounded-lg border"><h4 class="font-semibold text-sm mb-3">5. Topik Panca Cinta</h4><div class="flex flex-col gap-2 bg-white p-3 border rounded"><label class="text-sm"><input type="checkbox" value="Cinta Allah dan Rasul-Nya" class="req-rpm-panca"> Cinta Allah</label><label class="text-sm"><input type="checkbox" value="Cinta Ilmu" class="req-rpm-panca"> Cinta Ilmu</label><label class="text-sm"><input type="checkbox" value="Cinta Lingkungan" class="req-rpm-panca"> Cinta Lingkungan</label><label class="text-sm"><input type="checkbox" value="Cinta Diri Sendiri dan Sesama" class="req-rpm-panca"> Cinta Sesama</label><label class="text-sm"><input type="checkbox" value="Cinta Tanah Air" class="req-rpm-panca"> Cinta Tanah Air</label></div></div></div>
+
+                            <div class="flex justify-between items-center border-t pt-5"><div id="rpm-error" class="hidden text-red-600 text-sm"></div><button id="btn-generate-rpm" disabled class="ml-auto bg-cinta-600 hover:bg-cinta-700 disabled:bg-slate-300 text-white font-semibold py-2.5 px-6 rounded-lg text-sm">Generate Modul RPM</button></div>
+                            
+                            <div id="result-rpm-container" class="hidden mt-8 border-t pt-6">
+                                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                                    <h4 class="font-bold text-slate-800 text-lg">Dokumen RPM</h4>
+                                    <div class="flex gap-2 no-print flex-wrap">
+                                        <button id="btn-generate-ulang-rpm" class="bg-white border px-3 py-1.5 rounded-md text-sm font-medium">Generate Ulang</button>
+                                        <button onclick="salinTabelRapi('rpm-output-body', this)" class="bg-slate-100 px-3 py-1.5 rounded-md text-sm font-medium">Salin Teks</button>
+                                        <button onclick="downloadWord('rpm-output-body', 'RPM_'+(document.getElementById('guru-mapel').value||'Mapel'))" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-md text-sm font-medium">Word (.doc)</button>
+                                        <button onclick="downloadPDF()" class="bg-red-100 text-red-700 px-3 py-1.5 rounded-md text-sm font-medium">PDF</button>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-200 p-2 sm:p-6 rounded-lg"><div id="rpm-output-body" class="bg-white border p-6 sm:p-10 rounded shadow-sm text-sm font-serif leading-relaxed mx-auto max-w-4xl min-h-[800px]"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-riwayat" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-4">Riwayat Aktivitas & API</h3>
+
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6 flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mt-0.5 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <div class="w-full">
+                                <p class="text-sm text-blue-900 font-medium">Konfigurasi API Key & Kuota</p>
+                                <p class="text-xs text-blue-700 mt-1 mb-3">Aplikasi ini menggunakan API Key Gemini secara gratis. Anda dapat memasukkan/mengganti API Key Anda di bawah ini, atau ambil yang baru dari <a href="https://aistudio.google.com/app/apikey" target="_blank" class="font-bold underline">Google AI Studio</a> jika terjadi limit/kuota habis.</p>
+                                <div class="flex gap-2 w-full md:w-2/3">
+                                    <input type="password" id="riwayat-api-key" class="flex-1 px-3 py-2 border rounded focus:ring-cinta-500 outline-none text-sm" placeholder="Masukkan API Key Google Gemini...">
+                                    <button id="btn-simpan-api" class="bg-cinta-600 hover:bg-cinta-700 text-white px-4 py-2 rounded text-sm font-bold shadow-sm transition-colors">Simpan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-lg overflow-hidden">
+                            <div class="bg-slate-50 border-b border-slate-200 p-3 flex justify-between items-center">
+                                <h4 class="font-bold text-sm text-slate-700">Daftar Riwayat Generate</h4>
+                                <button id="btn-hapus-riwayat" class="text-xs text-red-600 hover:text-red-800 font-semibold px-2 py-1 rounded hover:bg-red-50 transition-colors">Hapus Riwayat</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="bg-slate-100 border-b border-slate-200"><tr><th class="py-2.5 px-3 font-semibold text-slate-700 w-12 text-center">No</th><th class="py-2.5 px-3 font-semibold text-slate-700 w-1/4">Jenis Dokumen</th><th class="py-2.5 px-3 font-semibold text-slate-700 w-2/4">Mata Pelajaran / Topik</th><th class="py-2.5 px-3 font-semibold text-slate-700 w-1/4">Tanggal & Waktu</th></tr></thead>
+                                    <tbody id="table-riwayat-body" class="divide-y divide-slate-100 bg-white"></tbody>
+                                </table>
+                                <div id="riwayat-empty" class="hidden py-8 text-center text-slate-500 text-sm">Belum ada riwayat aktivitas.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // 1. INIT & GLOBAL
+        const defaultUsers = [{ role: 'admin', username: 'admin', password: 'admin123', nama: 'Administrator' }, { role: 'guru', username: 'guru1', password: 'guru123', nama: 'Haery Oktina', mapel: 'Informatika' }];
+        if (!localStorage.getItem('users')) localStorage.setItem('users', JSON.stringify(defaultUsers));
+
+        let templateCP = JSON.parse(localStorage.getItem('templateCP')) || [];
+        let templatePancaCinta = JSON.parse(localStorage.getItem('templatePancaCinta')) || [];
+        let templatePPA = JSON.parse(localStorage.getItem('templatePPA')) || [];
+        let hasilCP = JSON.parse(localStorage.getItem('hasilCP')) || [];
+        let hasilCPTerintegrasi = JSON.parse(localStorage.getItem('hasilCPTerintegrasi')) || [];
+        let hasilATP = JSON.parse(localStorage.getItem('hasilATP')) || [];
+        let hasilPROTA = JSON.parse(localStorage.getItem('hasilPROTA')) || [];
+        let hasilPROSEM = JSON.parse(localStorage.getItem('hasilPROSEM')) || [];
+        let hasilKKTP = JSON.parse(localStorage.getItem('hasilKKTP')) || null;
+        let hasilRPM = JSON.parse(localStorage.getItem('hasilRPM')) || null;
+        let curTotalMingguEfektif = 0;
+
+        // Theme
+        const btnThemeToggle = document.getElementById('btn-theme-toggle');
+        function initTheme() {
+            if (localStorage.themeMode === 'dark' || (!('themeMode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark'); btnThemeToggle.textContent = '☀️';
+            } else { document.documentElement.classList.remove('dark'); btnThemeToggle.textContent = '🌙'; }
+        }
+        btnThemeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.themeMode = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            btnThemeToggle.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+        });
+        initTheme();
+
+        // Logo
+        function initLogo() {
+            const l = localStorage.getItem('appLogo');
+            ['login-logo', 'sidebar-logo'].forEach(id => {
+                const img = document.getElementById(id+'-img'), svg = document.getElementById(id+'-svg');
+                if(l) { if(img) {img.src=l; img.classList.remove('hidden');} if(svg) svg.classList.add('hidden'); }
+                else { if(img) img.classList.add('hidden'); if(svg) svg.classList.remove('hidden'); }
+            });
+            const pImg = document.getElementById('admin-logo-preview'), pSvg = document.getElementById('admin-logo-placeholder'), btnHap = document.getElementById('btn-hapus-logo');
+            if(pImg && pSvg) { if(l) {pImg.src=l; pImg.classList.remove('hidden'); pSvg.classList.add('hidden'); if(btnHap) btnHap.classList.remove('hidden');} else {pImg.classList.add('hidden'); pSvg.classList.remove('hidden'); if(btnHap) btnHap.classList.add('hidden');} }
+        }
+        document.getElementById('input-logo-upload')?.addEventListener('change', e => { const f=e.target.files[0]; if(f){ const r=new FileReader(); r.onload=ev=>{localStorage.setItem('appLogo', ev.target.result); initLogo();}; r.readAsDataURL(f); } });
+        document.getElementById('btn-hapus-logo')?.addEventListener('click', () => { localStorage.removeItem('appLogo'); document.getElementById('input-logo-upload').value=''; initLogo(); });
+        initLogo();
+
+        function updateIndicators() {
+            const set = (id, valid) => { const el = document.getElementById(id); if(el) el.textContent = valid ? '✓' : ''; };
+            set('ind-cp', hasilCP && hasilCP.length); set('ind-integrasi', hasilCPTerintegrasi && hasilCPTerintegrasi.length);
+            set('ind-tpatp', hasilATP && hasilATP.length); set('ind-prota', hasilPROTA && hasilPROTA.length);
+            set('ind-prosem', hasilPROSEM && hasilPROSEM.length); set('ind-kktp', hasilKKTP && hasilKKTP.kktp); set('ind-rpm', hasilRPM);
+        }
+
+        const loginView = document.getElementById('login-view'), mainApp = document.getElementById('main-app');
+        const adminView = document.getElementById('admin-view'), guruView = document.getElementById('guru-view');
+
+        // NEW GLOBAL DEFINITIONS
+        const inputBulanSmt1 = ['jul', 'agu', 'sep', 'okt', 'nov', 'des'].map(m => document.getElementById(`input-bulan-${m}`));
+        const inputBulanSmt2 = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun'].map(m => document.getElementById(`input-bulan-${m}`));
+        const inputTotalSmt1 = document.getElementById('input-total-smt1');
+        const inputTotalSmt2 = document.getElementById('input-total-smt2');
+        const inputJpMinggu = document.getElementById('input-jp-minggu');
+        const inputDurasiJp = document.getElementById('input-durasi-jp');
+        
+        const inputProsemSemester = document.getElementById('input-prosem-semester');
+        const inputProsemStart = document.getElementById('input-prosem-start');
+        const inputProsemEnd = document.getElementById('input-prosem-end');
+        
+        const prosemThead = document.getElementById('prosem-thead');
+        const prosemTbody = document.getElementById('prosem-tbody');
+        const summaryProsemMinggu = document.getElementById('summary-prosem-minggu');
+        const summaryProsemReguler = document.getElementById('summary-prosem-reguler');
+        const summaryProsemKhusus = document.getElementById('summary-prosem-khusus');
+        
+        const btnGenerateProta = document.getElementById('btn-generate-prota');
+        const btnGenerateUlangProta = document.getElementById('btn-generate-ulang-prota');
+        const btnGenerateProsem = document.getElementById('btn-generate-prosem');
+        const btnGenerateUlangProsem = document.getElementById('btn-generate-ulang-prosem');
+        const btnGenerateKktp = document.getElementById('btn-generate-kktp');
+        const btnGenerateUlangKktp = document.getElementById('btn-generate-ulang-kktp');
+        const btnGenerateRpm = document.getElementById('btn-generate-rpm');
+        const btnGenerateUlangRpm = document.getElementById('btn-generate-ulang-rpm');
+        const resultRpmContainer = document.getElementById('result-rpm-container');
+        const rpmError = document.getElementById('rpm-error');
+
+        // RIWAYAT AKTIVITAS
+        function tambahRiwayat(jenisDokumen, topik) {
+            let r = JSON.parse(localStorage.getItem('riwayatAktivitas')) || [];
+            r.push({ no: Date.now(), jenisDokumen, topik, waktu: new Date().toLocaleString('id-ID', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('riwayatAktivitas', JSON.stringify(r)); renderRiwayat();
+        }
+        function renderRiwayat() {
+            let r = JSON.parse(localStorage.getItem('riwayatAktivitas')) || [];
+            const tb = document.getElementById('table-riwayat-body'), es = document.getElementById('riwayat-empty');
+            if(!tb) return; tb.innerHTML = '';
+            if(!r.length) es.classList.remove('hidden');
+            else {
+                es.classList.add('hidden');
+                [...r].reverse().forEach((x, i) => tb.innerHTML += `<tr class="hover:bg-slate-50"><td class="py-2.5 px-3 text-center border-b">${i+1}</td><td class="py-2.5 px-3 font-bold text-cinta-600 border-b">${x.jenisDokumen}</td><td class="py-2.5 px-3 border-b">${x.topik||'-'}</td><td class="py-2.5 px-3 text-xs text-slate-500 border-b">${x.waktu}</td></tr>`);
+            }
+        }
+        document.getElementById('btn-hapus-riwayat')?.addEventListener('click', () => { if(confirm('Hapus seluruh riwayat aktivitas ini?')) { localStorage.removeItem('riwayatAktivitas'); renderRiwayat(); } });
+        
+        // API KEY SAVE
+        if(localStorage.getItem('geminiApiKey')) {
+            document.getElementById('riwayat-api-key').value = localStorage.getItem('geminiApiKey');
+            const h = document.getElementById('api-key-input'); if(h) h.value = localStorage.getItem('geminiApiKey'); 
+        }
+        document.getElementById('btn-simpan-api')?.addEventListener('click', () => {
+            const v = document.getElementById('riwayat-api-key').value.trim();
+            if(v) { localStorage.setItem('geminiApiKey', v); const h = document.getElementById('api-key-input'); if(h) h.value = v; alert('API Key berhasil disimpan!'); }
+        });
+
+        // SESSION
+        function checkSession() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                loginView.classList.add('hidden'); mainApp.classList.remove('hidden');
+                document.getElementById('user-display-name').textContent = currentUser.nama;
+                document.getElementById('user-display-role').textContent = currentUser.role;
+                document.getElementById('user-avatar-initial').textContent = currentUser.nama.charAt(0).toUpperCase();
+
+                if (currentUser.role === 'admin') {
+                    adminView.classList.remove('hidden'); guruView.classList.add('hidden');
+                    document.getElementById('sidebar-menu-admin').classList.remove('hidden'); document.getElementById('sidebar-menu-guru').classList.add('hidden');
+                    renderTableAkun(); renderTableCP(); renderTablePanca(); renderTablePPA();
+                    switchTabAdmin('akun');
+                } else if (currentUser.role === 'guru') {
+                    adminView.classList.add('hidden'); guruView.classList.remove('hidden');
+                    document.getElementById('sidebar-menu-guru').classList.remove('hidden'); document.getElementById('sidebar-menu-admin').classList.add('hidden');
+                    
+                    document.getElementById('guru-mapel').value = currentUser.mapel || '';
+                    filterTemplateDropdown(); populateTemplatePancaDropdown(); populateTemplatePPADropdown();
+                    
+                    renderHasilCPTable(); renderHasilIntegrasiTable(); renderHasilATPTable(); renderHasilProtaTable(); renderHasilProsemTable(); renderHasilKktpTable(); renderHasilRpmTable();
+                    renderPreviewCP(); renderPreviewCPTerintegrasi(); renderPreviewATP(); renderPreviewPROTA(); renderPreviewATPKktp(); renderFormRpm(); renderRiwayat();
+                    updateIndicators(); switchTab('dashboard');
+                }
+            } else { loginView.classList.remove('hidden'); mainApp.classList.add('hidden'); }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault(); const u = document.getElementById('username').value, p = document.getElementById('password').value;
+            const user = JSON.parse(localStorage.getItem('users')).find(x => x.username === u && x.password === p);
+            if (user) { localStorage.setItem('currentUser', JSON.stringify(user)); document.getElementById('login-error').classList.add('hidden'); this.reset(); checkSession(); }
+            else document.getElementById('login-error').classList.remove('hidden');
+        });
+        document.getElementById('btn-logout').addEventListener('click', () => { localStorage.removeItem('currentUser'); checkSession(); });
+
+        // EXPORT LOGIC
+        function applyExportStyle(html) {
+            return `<style>
+                table { border-collapse: collapse; width: 100%; font-family: sans-serif; font-size: 12px; margin-bottom: 20px; }
+                th, td { border: 1px solid #000; padding: 8px; text-align: left; vertical-align: top; color: #000; }
+                th { background-color: #f1f5f9; font-weight: bold; }
+                .text-center { text-align: center; } .font-bold { font-weight: bold; }
+                .bg-red-50, .bg-red-100 { background-color: #fee2e2; }
+                .bg-yellow-50, .bg-yellow-100 { background-color: #fef9c3; }
+                .bg-green-50, .bg-green-100 { background-color: #dcfce7; }
+                .bg-blue-50, .bg-blue-100 { background-color: #dbeafe; }
+            </style>` + html;
+        }
+        async function salinTabelRapi(elementId, btn) {
+            try {
+                const el = document.getElementById(elementId); if (!el) return;
+                const htmlStr = applyExportStyle(el.outerHTML);
+                const plainText = el.innerText || '';
+                const item = new ClipboardItem({ 'text/html': new Blob([htmlStr], { type: 'text/html' }), 'text/plain': new Blob([plainText], { type: 'text/plain' }) });
+                await navigator.clipboard.write([item]);
+                const orig = btn.innerHTML; btn.innerHTML = '✓ Tersalin!'; setTimeout(() => btn.innerHTML = orig, 2000);
+            } catch (err) { alert('Gagal menyalin (Clipboard API diblokir).'); }
+        }
+        function downloadWord(elementId, fileName) {
+            const el = document.getElementById(elementId); if(!el) return;
+            const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileName}</title></head><body>${applyExportStyle(el.outerHTML)}</body></html>`;
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = fileName + '.doc'; link.click();
+        }
+        function downloadExcel(elementId, fileName) {
+            const el = document.getElementById(elementId); if(!el) return;
+            const html = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>${applyExportStyle(el.outerHTML)}</body></html>`;
+            const blob = new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel' });
+            const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = fileName + '.xls'; link.click();
+        }
+        function downloadPDF() { window.print(); }
+
+
+        // == LOGIKA ADMIN ==
+        function switchTabAdmin(tabId) {
+            ['akun', 'logo', 'cp', 'panca', 'ppa'].forEach(m => {
+                const btn = document.getElementById('sb-admin-' + m), tab = document.getElementById('admin-tab-' + m);
+                if(btn) { btn.classList.remove('bg-cinta-50', 'text-cinta-700', 'border-l-4', 'border-cinta-500'); btn.classList.add('text-slate-700'); }
+                if(tab) tab.classList.add('hidden');
+            });
+            const activeBtn = document.getElementById('sb-admin-' + tabId);
+            if(activeBtn) { activeBtn.classList.remove('text-slate-700'); activeBtn.classList.add('bg-cinta-50', 'text-cinta-700', 'border-l-4', 'border-cinta-500'); }
+            const activeTab = document.getElementById('admin-tab-' + tabId);
+            if(activeTab) activeTab.classList.remove('hidden');
+            if(window.innerWidth < 768) document.getElementById('app-sidebar').classList.add('-translate-x-full');
+        }
+
+        // AKUN GURU
+        function renderTableAkun() {
+            const tb = document.getElementById('table-akun-body'); if(!tb) return;
+            let users = JSON.parse(localStorage.getItem('users')) || defaultUsers;
+            let gurus = users.filter(u => u.role === 'guru');
+            tb.innerHTML = gurus.map((g, i) => `<tr class="border-b hover:bg-slate-50"><td class="py-2 px-3 text-center">${i+1}</td><td class="py-2 px-3 font-medium">${g.nama}</td><td class="py-2 px-3">${g.username}</td><td class="py-2 px-3">****</td><td class="py-2 px-3">${g.mapel || '-'}</td><td class="py-2 px-3 text-center"><button onclick="deleteAkun('${g.username}')" class="text-red-500 font-bold hover:text-red-700">&times;</button></td></tr>`).join('');
+        }
+        document.getElementById('form-akun')?.addEventListener('submit', function(e) {
+            e.preventDefault(); let users = JSON.parse(localStorage.getItem('users')) || defaultUsers; const un = document.getElementById('input-akun-user').value.trim();
+            if(users.find(u => u.username === un)) return alert('Username sudah dipakai!');
+            users.push({ role: 'guru', username: un, password: document.getElementById('input-akun-pass').value.trim(), nama: document.getElementById('input-akun-nama').value.trim(), mapel: document.getElementById('input-akun-mapel').value.trim() });
+            localStorage.setItem('users', JSON.stringify(users)); this.reset(); renderTableAkun(); alert('Akun Guru berhasil ditambahkan!');
+        });
+        window.deleteAkun = function(un) {
+            if(un==='guru1') return alert('Akun demo bawaan tidak dapat dihapus');
+            if(confirm('Hapus akun guru ini?')) { let users = JSON.parse(localStorage.getItem('users')) || defaultUsers; users = users.filter(u => u.username !== un || u.role !== 'guru'); localStorage.setItem('users', JSON.stringify(users)); renderTableAkun(); }
+        }
+
+        const tCP = document.getElementById('table-cp-body'), tPanca = document.getElementById('table-panca-body'), tPPA = document.getElementById('table-ppa-body');
+        function renderTableCP() { tCP.innerHTML = ''; if(!templateCP.length) document.getElementById('empty-state-cp').classList.remove('hidden'); else { document.getElementById('empty-state-cp').classList.add('hidden'); [...templateCP].reverse().forEach(i => { tCP.innerHTML += `<tr class="border-b hover:bg-slate-50"><td class="py-3 px-4 font-medium">${i.mapel} <br><span class="text-xs text-cinta-600 font-bold">Fase ${i.fase}</span></td><td class="py-3 px-4 text-slate-600 text-xs">${i.cpUmum||'-'}</td><td class="py-3 px-4 text-slate-600 text-xs line-clamp-2">${i.isiCP}</td><td class="py-3 px-4 text-center"><button onclick="deleteCP(${i.id})" class="text-red-500 font-bold">&times;</button></td></tr>`; }); } }
+        document.getElementById('form-cp')?.addEventListener('submit', e => { 
+            e.preventDefault(); 
+            let m=[]; document.getElementById('admin-cp-table-body').querySelectorAll('tr').forEach(r=>{let e=r.querySelector('.admin-input-elemen').value.trim(); let d=r.querySelector('.admin-input-deskripsi').value.trim(); if(e||d)m.push(e+': '+d);}); let isiCP=m.join('\n'); if(!isiCP) return alert('Silakan isi minimal 1 elemen CP');
+            templateCP.push({id: Date.now(), mapel: document.getElementById('input-mapel').value.trim(), fase: document.getElementById('input-fase').value, cpUmum: document.getElementById('input-cp-umum').value.trim(), isiCP: isiCP}); 
+            localStorage.setItem('templateCP', JSON.stringify(templateCP)); e.target.reset(); 
+            document.getElementById('admin-cp-table-body').innerHTML = '<tr class="border-b"><td class="p-2"><input type="text" class="admin-input-elemen w-full border rounded px-2 py-1 outline-none text-sm" placeholder="Elemen 1"></td><td class="p-2"><textarea class="admin-input-deskripsi w-full border rounded px-2 py-1 outline-none text-sm resize-none" rows="2" placeholder="Deskripsi..."></textarea></td><td class="p-2 text-center"><button type="button" class="btn-hapus-baris-admin text-red-500 font-bold hover:text-red-700">&times;</button></td></tr>';
+            renderTableCP(); 
+        });
+        window.deleteCP = id => { if(confirm('Hapus?')) { templateCP = templateCP.filter(i => i.id !== id); localStorage.setItem('templateCP', JSON.stringify(templateCP)); renderTableCP(); } }
+        document.getElementById('btn-tambah-baris-admin')?.addEventListener('click', () => { document.getElementById('admin-cp-table-body').innerHTML += `<tr class="border-b"><td class="p-2"><input type="text" class="admin-input-elemen w-full border rounded px-2 py-1 outline-none text-sm" placeholder="Elemen Baru"></td><td class="p-2"><textarea class="admin-input-deskripsi w-full border rounded px-2 py-1 outline-none text-sm resize-none" rows="2" placeholder="Deskripsi..."></textarea></td><td class="p-2 text-center"><button type="button" class="btn-hapus-baris-admin text-red-500 font-bold hover:text-red-700">&times;</button></td></tr>`; });
+        document.getElementById('admin-cp-table-body')?.addEventListener('click', e => { if(e.target.classList.contains('btn-hapus-baris-admin')) e.target.closest('tr').remove(); });
+
+        function renderTablePanca() { tPanca.innerHTML = ''; if(!templatePancaCinta.length) document.getElementById('empty-state-panca').classList.remove('hidden'); else { document.getElementById('empty-state-panca').classList.add('hidden'); [...templatePancaCinta].reverse().forEach(i => { tPanca.innerHTML += `<tr class="border-b hover:bg-slate-50"><td class="py-3 px-4 font-medium">${i.namaTemplate}</td><td class="py-3 px-4 text-slate-600 line-clamp-2">${i.isiPanduan}</td><td class="py-3 px-4 text-center"><button onclick="deletePanca(${i.id})" class="text-red-500 font-bold">&times;</button></td></tr>`; }); } }
+        document.getElementById('form-panca')?.addEventListener('submit', e => { e.preventDefault(); templatePancaCinta.push({id: Date.now(), namaTemplate: document.getElementById('input-nama-panca').value.trim(), isiPanduan: document.getElementById('input-isi-panca').value.trim()}); localStorage.setItem('templatePancaCinta', JSON.stringify(templatePancaCinta)); e.target.reset(); renderTablePanca(); });
+        window.deletePanca = id => { if(confirm('Hapus?')) { templatePancaCinta = templatePancaCinta.filter(i => i.id !== id); localStorage.setItem('templatePancaCinta', JSON.stringify(templatePancaCinta)); renderTablePanca(); } }
+
+        function renderTablePPA() { tPPA.innerHTML = ''; if(!templatePPA.length) document.getElementById('empty-state-ppa').classList.remove('hidden'); else { document.getElementById('empty-state-ppa').classList.add('hidden'); [...templatePPA].reverse().forEach(i => { tPPA.innerHTML += `<tr class="border-b hover:bg-slate-50"><td class="py-3 px-4 font-medium">${i.namaTemplate}</td><td class="py-3 px-4 text-slate-600 line-clamp-2">${i.isiPanduan}</td><td class="py-3 px-4 text-center"><button onclick="deletePPA(${i.id})" class="text-red-500 font-bold">&times;</button></td></tr>`; }); } }
+        document.getElementById('form-ppa')?.addEventListener('submit', e => { e.preventDefault(); templatePPA.push({id: Date.now(), namaTemplate: document.getElementById('input-nama-ppa').value.trim(), isiPanduan: document.getElementById('input-isi-ppa').value.trim()}); localStorage.setItem('templatePPA', JSON.stringify(templatePPA)); e.target.reset(); renderTablePPA(); });
+        window.deletePPA = id => { if(confirm('Hapus?')) { templatePPA = templatePPA.filter(i => i.id !== id); localStorage.setItem('templatePPA', JSON.stringify(templatePPA)); renderTablePPA(); } }
+
+
+        // TABS GURU
+        function switchTab(tabId) {
+            ['dashboard', 'ekstraksi', 'integrasi', 'tpatp', 'prota', 'prosem', 'kktp', 'rpm', 'riwayat'].forEach(m => {
+                const btn = document.getElementById('sb-btn-' + m), tab = document.getElementById('tab-' + m);
+                if(btn) { btn.classList.remove('bg-cinta-50', 'text-cinta-700', 'border-l-4', 'border-cinta-500'); btn.classList.add('text-slate-700'); }
+                if(tab) tab.classList.add('hidden');
+            });
+            const activeBtn = document.getElementById('sb-btn-' + tabId);
+            if(activeBtn) { activeBtn.classList.remove('text-slate-700'); activeBtn.classList.add('bg-cinta-50', 'text-cinta-700', 'border-l-4', 'border-cinta-500'); }
+            const activeTab = document.getElementById('tab-' + tabId);
+            if(activeTab) activeTab.classList.remove('hidden');
+            document.getElementById('top-nav-title').textContent = activeBtn ? activeBtn.innerText.replace('✓','').trim() : 'Sistem RPM';
+            if(window.innerWidth < 768) document.getElementById('app-sidebar').classList.add('-translate-x-full');
+            updateIndicators();
+        }
+
+        // M1
+        function filterTemplateDropdown() {
+            const mVal = document.getElementById('guru-mapel').value.toLowerCase().trim(), fVal = document.getElementById('guru-fase').value;
+            const sel = document.getElementById('select-template-cp'); sel.innerHTML = '<option value="">-- Pilih Template CP --</option>'; let cnt = 0;
+            templateCP.forEach(i => { if((!mVal || i.mapel.toLowerCase().includes(mVal)) && (!fVal || i.fase === fVal)) { sel.innerHTML += `<option value="${i.id}">${i.mapel} - Fase ${i.fase}</option>`; cnt++; } });
+            if(!cnt) sel.innerHTML = '<option value="">-- Kosong --</option>';
+        }
+        document.getElementById('guru-mapel').addEventListener('input', filterTemplateDropdown); document.getElementById('guru-fase').addEventListener('change', filterTemplateDropdown);
+        document.getElementsByName('sumber-cp').forEach(r => r.addEventListener('change', function() { document.getElementById('ui-template-cp').classList.toggle('hidden', this.value !== 'template'); document.getElementById('ui-manual-cp').classList.toggle('hidden', this.value === 'template'); }));
+        document.getElementById('select-template-cp').addEventListener('change', function() { const sel = templateCP.find(t=>t.id==this.value); if(sel && document.getElementById('guru-cp-umum')) document.getElementById('guru-cp-umum').value = sel.cpUmum||''; });
+        document.getElementById('btn-tambah-baris').addEventListener('click', () => { document.getElementById('manual-cp-body').innerHTML += `<tr class="border-b"><td class="p-2"><input type="text" class="input-elemen w-full border rounded px-2 py-1 text-sm"></td><td class="p-2"><textarea class="input-deskripsi w-full border rounded px-2 py-1 text-sm resize-none"></textarea></td><td class="p-2 text-center"><button class="btn-hapus-baris text-red-500 font-bold">&times;</button></td></tr>`; });
+        document.getElementById('manual-cp-body').addEventListener('click', e => { if(e.target.classList.contains('btn-hapus-baris')) e.target.closest('tr').remove(); });
+        function renderHasilCPTable() {
+            const res = document.getElementById('result-container'); const tb = document.getElementById('table-hasil-body');
+            if(hasilCP && hasilCP.length) { res.classList.remove('hidden'); tb.innerHTML = hasilCP.map(r => `<tr><td class="p-2.5 px-3 border-b">${r.no||'-'}</td><td class="p-2.5 px-3 border-b">${r.elemen||'-'}</td><td class="p-2.5 px-3 border-b">${r.capaianPembelajaran||'-'}</td><td class="p-2.5 px-3 border-b">${r.materiEsensial||'-'}</td><td class="p-2.5 px-3 border-b">${r.kompetensi||'-'}</td><td class="p-2.5 px-3 border-b">${r.rumusanTujuan||'-'}</td></tr>`).join(''); } else res.classList.add('hidden');
+        }
+        document.getElementById('btn-generate-cp').addEventListener('click', async function() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong. Masukkan di menu Riwayat Aktivitas & API.');
+            let dataStr=''; let cpUmumText = document.getElementById('guru-cp-umum').value.trim(); const src = document.querySelector('input[name="sumber-cp"]:checked').value;
+            if(src==='template') { const s = templateCP.find(t=>t.id==document.getElementById('select-template-cp').value); dataStr = s?s.isiCP:''; if(s) cpUmumText = s.cpUmum||cpUmumText; }
+            else { let m=[]; document.getElementById('manual-cp-body').querySelectorAll('tr').forEach(r=>{let e=r.querySelector('.input-elemen').value,d=r.querySelector('.input-deskripsi').value; if(e||d)m.push(e+':'+d);}); dataStr=m.join('\n'); }
+            if(!dataStr) return alert('Data Elemen CP kosong');
+            this.disabled = true; document.getElementById('spinner-generate').classList.remove('hidden'); document.getElementById('generate-error').classList.add('hidden');
+            try {
+                const prompt = `CP Umum: ${cpUmumText}. Elemen CP: ${dataStr}. Berdasarkan data tersebut, susun CP untuk Mapel ${document.getElementById('guru-mapel').value} Fase ${document.getElementById('guru-fase').value}. Kembalikan dalam FORMAT JSON array murni tanpa markdown, struktur object: {no, elemen, capaianPembelajaran, materiEsensial, kompetensi, rumusanTujuan}.`;
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({contents:[{parts:[{text: prompt}]}]}) });
+                if(!res.ok) throw new Error('API Error');
+                let txt = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilCP = JSON.parse(txt); localStorage.setItem('hasilCP', JSON.stringify(hasilCP)); renderHasilCPTable(); renderPreviewCP(); 
+                tambahRiwayat('Ekstraksi CP', document.getElementById('guru-mapel').value || 'Tanpa Mapel');
+                document.getElementById('result-container').scrollIntoView(); updateIndicators();
+            } catch(e) { document.getElementById('generate-error').textContent='Error: '+e.message; document.getElementById('generate-error').classList.remove('hidden'); }
+            finally { this.disabled = false; document.getElementById('spinner-generate').classList.add('hidden'); }
+        });
+
+        // M2
+        function populateTemplatePancaDropdown() { document.getElementById('select-template-panca').innerHTML = templatePancaCinta.length ? templatePancaCinta.map(i => `<option value="${i.id}">${i.namaTemplate}</option>`).join('') : '<option value="">-- Kosong --</option>'; }
+        document.getElementsByName('sumber-panca').forEach(r => r.addEventListener('change', function() { document.getElementById('ui-template-panca').classList.toggle('hidden', this.value !== 'template'); document.getElementById('ui-manual-panca').classList.toggle('hidden', this.value === 'template'); }));
+        function renderPreviewCP() { if(hasilCP && hasilCP.length) { document.getElementById('integrasi-empty-cp').classList.add('hidden'); document.getElementById('preview-cp-body').innerHTML = hasilCP.map(r => `<tr><td class="p-2 border-b">${r.elemen||'-'}</td><td class="p-2 border-b">${r.capaianPembelajaran||'-'}</td></tr>`).join(''); } else { document.getElementById('integrasi-empty-cp').classList.remove('hidden'); } }
+        function renderHasilIntegrasiTable() { if(hasilCPTerintegrasi && hasilCPTerintegrasi.length) { document.getElementById('result-integrasi-container').classList.remove('hidden'); document.getElementById('table-integrasi-body').innerHTML = hasilCPTerintegrasi.map(r => `<tr><td class="py-2.5 px-3 border-b">${r.no||'-'}</td><td class="py-2.5 px-3 border-b">${r.elemen||'-'}</td><td class="py-2.5 px-3 border-b">${r.capaianPembelajaran||'-'}</td><td class="py-2.5 px-3 border-b">${r.materiEsensial||'-'}</td><td class="py-2.5 px-3 border-b"><span class="bg-blue-100 px-2 py-1 rounded text-xs">${r.dimensiLulusan||'-'}</span></td><td class="py-2.5 px-3 border-b"><span class="bg-blue-100 px-2 py-1 rounded text-xs">${r.nilaiPancaCinta||'-'}</span></td><td class="py-2.5 px-3 border-b italic">${r.catatanIntegrasi||'-'}</td></tr>`).join(''); } else document.getElementById('result-integrasi-container').classList.add('hidden'); }
+        async function prosesGenerateIntegrasi() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            let t = document.querySelector('input[name="sumber-panca"]:checked').value === 'template' ? (templatePancaCinta.find(x=>x.id==document.getElementById('select-template-panca').value)?.isiPanduan||'') : document.getElementById('input-manual-panca').value.trim();
+            document.getElementById('btn-generate-integrasi').disabled = true; document.getElementById('spinner-integrasi').classList.remove('hidden');
+            try {
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ contents:[{parts:[{text: `CP: ${JSON.stringify(hasilCP)}. Panca: ${t}. Integrasi JSON array murni: no, elemen, capaianPembelajaran, materiEsensial, dimensiLulusan, nilaiPancaCinta, catatanIntegrasi.`}]}] }) });
+                if(!res.ok) throw new Error('API Error'); let txt = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilCPTerintegrasi = JSON.parse(txt); localStorage.setItem('hasilCPTerintegrasi', JSON.stringify(hasilCPTerintegrasi)); 
+                renderHasilIntegrasiTable(); renderPreviewCPTerintegrasi(); updateIndicators(); 
+                tambahRiwayat('Integrasi Panca Cinta', document.getElementById('guru-mapel').value || 'Tanpa Mapel');
+                document.getElementById('result-integrasi-container').scrollIntoView();
+            } catch(e) { alert(e.message); } finally { document.getElementById('btn-generate-integrasi').disabled = false; document.getElementById('spinner-integrasi').classList.add('hidden'); }
+        }
+        if(document.getElementById('btn-generate-integrasi')) document.getElementById('btn-generate-integrasi').addEventListener('click', prosesGenerateIntegrasi);
+        if(document.getElementById('btn-generate-ulang')) document.getElementById('btn-generate-ulang').addEventListener('click', prosesGenerateIntegrasi);
+
+        // M3
+        function renderPreviewCPTerintegrasi() { if(hasilCPTerintegrasi && hasilCPTerintegrasi.length) { document.getElementById('tpatp-empty-cp').classList.add('hidden'); document.getElementById('preview-terintegrasi-body').innerHTML = hasilCPTerintegrasi.map(r=>`<tr><td class="p-2 border-b">${r.elemen||'-'}</td><td class="p-2 border-b">${r.capaianPembelajaran||'-'}</td><td class="p-2 border-b text-xs font-semibold">${r.nilaiPancaCinta||'-'}</td></tr>`).join(''); } else document.getElementById('tpatp-empty-cp').classList.remove('hidden'); }
+        document.getElementsByName('sumber-ppa').forEach(r => r.addEventListener('change', function() { document.getElementById('ui-template-ppa').classList.toggle('hidden', this.value!=='template'); document.getElementById('ui-manual-ppa').classList.toggle('hidden', this.value==='template'); checkFormValidityTpAtp(); }));
+        function populateTemplatePPADropdown() { document.getElementById('select-template-ppa').innerHTML = templatePPA.length ? templatePPA.map(i=>`<option value="${i.id}">${i.namaTemplate}</option>`).join('') : '<option value="">-- Kosong --</option>'; }
+        function checkFormValidityTpAtp() { let f=true; document.querySelectorAll('.req-tpatp').forEach(i=>{if(!i.value) f=false;}); document.getElementById('btn-generate-tpatp').disabled = !(f && document.querySelector('input[name="sumber-ppa"]:checked')); }
+        document.querySelectorAll('.req-tpatp').forEach(e => {e.addEventListener('input', checkFormValidityTpAtp); e.addEventListener('change', checkFormValidityTpAtp);});
+        function renderHasilATPTable() { if(hasilATP && hasilATP.length) { document.getElementById('result-tpatp-container').classList.remove('hidden'); let t=0; document.getElementById('table-tpatp-body').innerHTML = hasilATP.map(r => { t+=(parseFloat(r.alokasiJP)||0); return `<tr><td class="py-2.5 px-3 border-b">${r.no||'-'}</td><td class="py-2.5 px-3 border-b">${r.urutanSequence||'-'}</td><td class="py-2.5 px-3 border-b font-bold">${r.kodeTP||'-'}</td><td class="py-2.5 px-3 border-b">${r.tujuanPembelajaran||'-'}</td><td class="py-2.5 px-3 border-b"><span class="bg-blue-100 text-xs px-2 py-1 rounded">${r.dimensiLulusan||'-'}</span></td><td class="py-2.5 px-3 border-b"><span class="bg-blue-100 text-xs px-2 py-1 rounded">${r.nilaiPancaCinta||'-'}</span></td><td class="py-2.5 px-3 border-b">${r.materiPokok||'-'}</td><td class="py-2.5 px-3 border-b">${r.praktikPedagogis||'-'}</td><td class="py-2.5 px-3 border-b text-center">${r.alokasiJP||'-'}</td></tr>`;}).join(''); document.getElementById('summary-total-tp').textContent=`Total TP: ${hasilATP.length}`; document.getElementById('summary-total-jp').textContent=`Total JP: ${t}`; } else document.getElementById('result-tpatp-container').classList.add('hidden'); }
+        async function prosesGenerateTpAtp() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            let txt = document.querySelector('input[name="sumber-ppa"]:checked').value === 'template' ? (templatePPA.find(t=>t.id==document.getElementById('select-template-ppa').value)?.isiPanduan||'') : document.getElementById('input-manual-ppa').value;
+            document.getElementById('btn-generate-tpatp').disabled = true; document.getElementById('spinner-tpatp').classList.remove('hidden');
+            try {
+                const pr = `CP: ${JSON.stringify(hasilCPTerintegrasi)}. PPA: ${txt}. Susun TP & ATP JSON array murni: no, kodeTP, tujuanPembelajaran, dimensiLulusan, nilaiPancaCinta, materiPokok, praktikPedagogis, alokasiJP, urutanSequence.`;
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ contents:[{parts:[{text: pr}]}] }) });
+                if(!res.ok) throw new Error('API Error'); let out = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilATP = JSON.parse(out); localStorage.setItem('hasilATP', JSON.stringify(hasilATP)); 
+                renderHasilATPTable(); renderPreviewATP(); renderPreviewATPKktp(); renderFormRpm(); updateIndicators(); 
+                tambahRiwayat('TP & ATP', document.getElementById('input-kelas').value ? 'Kelas ' + document.getElementById('input-kelas').value : 'Tanpa Kelas');
+                document.getElementById('result-tpatp-container').scrollIntoView();
+            } catch(e) { alert('Error: '+e.message); } finally { checkFormValidityTpAtp(); document.getElementById('spinner-tpatp').classList.add('hidden'); }
+        }
+        if(document.getElementById('btn-generate-tpatp')) document.getElementById('btn-generate-tpatp').addEventListener('click', prosesGenerateTpAtp); 
+        if(document.getElementById('btn-generate-ulang-tpatp')) document.getElementById('btn-generate-ulang-tpatp').addEventListener('click', prosesGenerateTpAtp);
+
+        // M4
+        function renderPreviewATP() { if(hasilATP && hasilATP.length) { document.getElementById('prota-empty-cp').classList.add('hidden'); document.getElementById('preview-atp-body').innerHTML = hasilATP.map(r=>`<tr><td class="p-2 border-b font-bold">${r.kodeTP||'-'}</td><td class="p-2 border-b">${r.tujuanPembelajaran||'-'}</td><td class="p-2 border-b">${r.materiPokok||'-'}</td><td class="p-2 border-b text-center">${r.alokasiJP||'0'}</td></tr>`).join(''); } else document.getElementById('prota-empty-cp').classList.remove('hidden'); }
+        function hitungHariEfektif() { document.getElementById('input-total-smt1').value = inputBulanSmt1.reduce((a,i)=>a+(parseInt(i.value)||0),0); document.getElementById('input-total-smt2').value = inputBulanSmt2.reduce((a,i)=>a+(parseInt(i.value)||0),0); checkFormValidityProta(); }
+        [...inputBulanSmt1, ...inputBulanSmt2].forEach(i => i.addEventListener('input', hitungHariEfektif));
+        function checkFormValidityProta() { let f=true; document.querySelectorAll('.req-prota').forEach(i=>{if(!i.value) f=false;}); document.getElementById('btn-generate-prota').disabled = !f; }
+        document.querySelectorAll('.req-prota').forEach(e => e.addEventListener('input', checkFormValidityProta));
+        function renderHasilProtaTable() { if(hasilPROTA && hasilPROTA.length) { document.getElementById('result-prota-container').classList.remove('hidden'); let tb=document.getElementById('table-prota-body'); tb.innerHTML=''; let cSmt=null, t1=0, t2=0; hasilPROTA.forEach(r => { if(r.semester!=cSmt) {cSmt=r.semester; tb.innerHTML+=`<tr class="bg-slate-100"><td colspan="7" class="py-2 px-3 font-bold text-xs">SEMESTER ${cSmt}</td></tr>`;} let jp=parseFloat(r.alokasiJP)||0; if(cSmt==1)t1+=jp; else t2+=jp; tb.innerHTML+=`<tr><td class="py-2.5 px-3 border-b text-center">${r.no||'-'}</td><td class="py-2.5 px-3 border-b text-center">${r.semester||'-'}</td><td class="py-2.5 px-3 border-b text-center">${r.bulan||'-'}</td><td class="py-2.5 px-3 border-b">${r.materiPokok||'-'}</td><td class="py-2.5 px-3 border-b font-semibold text-xs">${r.tpTerkait||'-'}</td><td class="py-2.5 px-3 border-b text-center font-bold">${r.alokasiJP||'-'}</td><td class="py-2.5 px-3 border-b text-xs">${r.keterangan||'-'}</td></tr>`; }); document.getElementById('summary-prota-smt1').textContent=t1+' JP'; document.getElementById('summary-prota-smt2').textContent=t2+' JP'; let mJp=((parseInt(inputTotalSmt1.value)||0)+(parseInt(inputTotalSmt2.value)||0))/5*(parseFloat(inputJpMinggu.value)||0); document.getElementById('summary-prota-util').textContent = mJp>0 ? ((t1+t2)/mJp*100).toFixed(1)+'%' : '0%'; } else document.getElementById('result-prota-container').classList.add('hidden'); }
+        async function prosesGenerateProta() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            let dh={}; [...inputBulanSmt1, ...inputBulanSmt2].forEach((e,i)=>dh[['Juli','Agustus','September','Oktober','November','Desember','Januari','Februari','Maret','April','Mei','Juni'][i]]=e.value);
+            document.getElementById('btn-generate-prota').disabled = true; document.getElementById('spinner-prota').classList.remove('hidden');
+            try {
+                const pr = `ATP: ${JSON.stringify(hasilATP)}. Hari: ${JSON.stringify(dh)}. Smt1: ${inputTotalSmt1.value}, Smt2: ${inputTotalSmt2.value}. JP: ${inputJpMinggu.value}. JSON array: no, semester, bulan, materiPokok, tpTerkait, alokasiJP, keterangan.`;
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ contents:[{parts:[{text: pr}]}] }) });
+                if(!res.ok) throw new Error('API Error'); let out = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilPROTA = JSON.parse(out); localStorage.setItem('hasilPROTA', JSON.stringify(hasilPROTA)); 
+                renderHasilProtaTable(); renderPreviewPROTA(); updateIndicators(); 
+                tambahRiwayat('PROTA', document.getElementById('guru-mapel').value || 'Tanpa Mapel');
+                document.getElementById('result-prota-container').scrollIntoView();
+            } catch(e) { alert('Error: '+e.message); } finally { checkFormValidityProta(); document.getElementById('spinner-prota').classList.add('hidden'); }
+        }
+        if(btnGenerateProta) btnGenerateProta.addEventListener('click', prosesGenerateProta); 
+        if(btnGenerateUlangProta) btnGenerateUlangProta.addEventListener('click', prosesGenerateProta);
+
+        // M5
+        function renderPreviewPROTA() { if(hasilPROTA && hasilPROTA.length) { document.getElementById('prosem-empty-cp').classList.add('hidden'); document.getElementById('preview-prota-body').innerHTML = hasilPROTA.map(r=>`<tr><td class="p-2 border-b text-center">${r.semester||'-'}</td><td class="p-2 border-b">${r.bulan||'-'}</td><td class="p-2 border-b">${r.materiPokok||'-'}</td><td class="p-2 border-b text-center font-bold">${r.alokasiJP||'0'}</td></tr>`).join(''); } else document.getElementById('prosem-empty-cp').classList.remove('hidden'); }
+        document.getElementById('btn-tambah-libur').addEventListener('click', () => { document.getElementById('prosem-holiday-body').innerHTML += `<tr class="holiday-row"><td class="p-1"><input type="date" class="h-start w-full border rounded px-2 py-1 text-xs"></td><td class="p-1"><input type="date" class="h-end w-full border rounded px-2 py-1 text-xs"></td><td class="p-1"><input type="text" class="h-desc w-full border rounded px-2 py-1 text-xs" placeholder="Cth: Libur"></td><td class="p-1 text-center"><button type="button" class="btn-hapus-libur text-red-500 font-bold">&times;</button></td></tr>`; checkFormValidityProsem(); });
+        document.getElementById('prosem-holiday-body').addEventListener('click', e => { if(e.target.classList.contains('btn-hapus-libur')) { e.target.closest('tr').remove(); checkFormValidityProsem(); } });
+        function hitungMingguEfektif() {
+            const sd = new Date(inputProsemStart.value), ed = new Date(inputProsemEnd.value); if(isNaN(sd)||isNaN(ed)||sd>ed) return 0;
+            const hd = new Set(); document.querySelectorAll('.holiday-row').forEach(r => { const hs=new Date(r.querySelector('.h-start').value), he=new Date(r.querySelector('.h-end').value); if(!isNaN(hs)&&!isNaN(he)&&hs<=he) for(let d=new Date(hs);d<=he;d.setDate(d.getDate()+1)) hd.add(d.toISOString().split('T')[0]); });
+            const sdys = Array.from(document.querySelectorAll('.req-prosem-hari:checked')).map(c=>parseInt(c.value)); if(!sdys.length) return 0;
+            const ws = new Set(); for(let d=new Date(sd);d<=ed;d.setDate(d.getDate()+1)) { if(sdys.includes(d.getDay()) && !hd.has(d.toISOString().split('T')[0])) ws.add(Math.floor(Math.abs(d-sd)/(86400000)/7)+1); } return ws.size;
+        }
+        function checkFormValidityProsem() { const v = inputProsemSemester.value && inputProsemStart.value && inputProsemEnd.value && document.querySelectorAll('.req-prosem-hari:checked').length; btnGenerateProsem.disabled = !v; if(v) curTotalMingguEfektif=hitungMingguEfektif(); }
+        document.querySelectorAll('.req-prosem, .req-prosem-hari').forEach(e=>e.addEventListener('change', checkFormValidityProsem)); document.getElementById('prosem-holiday-body').addEventListener('change', checkFormValidityProsem);
+        function renderHasilProsemTable() {
+            if(hasilPROSEM && hasilPROSEM.length) { document.getElementById('result-prosem-container').classList.remove('hidden'); let maxM=curTotalMingguEfektif||20; hasilPROSEM.forEach(r=>{if((parseInt(r.mingguSelesai)||0)>maxM)maxM=r.mingguSelesai;});
+            let th=`<tr><th class="sticky-col-1 py-2 px-3">No</th><th class="sticky-col-2 py-2 px-3">Materi Pokok</th><th class="sticky-col-3 py-2 px-3">TP</th><th class="sticky-col-4 py-2 px-3">JP</th>`; for(let i=1;i<=maxM;i++) th+=`<th class="py-2 px-2 text-center text-xs">M${i}</th>`; th+=`<th class="py-2 px-3">Ket</th></tr>`; prosemThead.innerHTML=th;
+            let tb='', cr=0, ck=0; hasilPROSEM.forEach(r => { let ws=parseInt(r.mingguMulai)||0, we=parseInt(r.mingguSelesai)||0, isK=(r.keterangan||'').match(/pts|pas|libur/i); if(isK)ck+=Math.max(1,we-ws+1); else cr+=Math.max(1,we-ws+1);
+            tb+=`<tr><td class="sticky-col-1 py-2 px-3 text-center border-b">${r.no||'-'}</td><td class="sticky-col-2 py-2 px-3 border-b whitespace-normal">${r.materiPokok||'-'}</td><td class="sticky-col-3 py-2 px-3 text-xs font-semibold border-b">${r.tpTerkait||'-'}</td><td class="sticky-col-4 py-2 px-3 text-center font-bold border-b">${r.alokasiJP||'-'}</td>`;
+            for(let i=1;i<=maxM;i++) tb+=`<td class="py-2 px-2 text-center border-b border-r ${i>=ws&&i<=we?(isK?'bg-red-100 font-bold':'bg-green-100 font-bold'):''}">${i>=ws&&i<=we?(isK?'x':'✓'):''}</td>`; tb+=`<td class="py-2 px-3 text-xs italic border-b">${r.keterangan||'-'}</td></tr>`; }); prosemTbody.innerHTML=tb;
+            summaryProsemMinggu.textContent=maxM; summaryProsemReguler.textContent=cr; summaryProsemKhusus.textContent=ck; } else document.getElementById('result-prosem-container').classList.add('hidden');
+        }
+        async function prosesGenerateProsem() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            const protaSmt = hasilPROTA.filter(p=>p.semester==inputProsemSemester.value); if(!protaSmt.length) return alert('PROTA semester tsb kosong');
+            let dl=[]; document.querySelectorAll('.holiday-row').forEach(r=>{let s=r.querySelector('.h-start').value, e=r.querySelector('.h-end').value, d=r.querySelector('.h-desc').value; if(s&&e) dl.push({mulai:s, selesai:e, ket:d});});
+            btnGenerateProsem.disabled = true; document.getElementById('spinner-prosem').classList.remove('hidden');
+            try {
+                const pr = `Prota: ${JSON.stringify(protaSmt)}. Libur: ${JSON.stringify(dl)}. Wk: ${curTotalMingguEfektif}. JSON array murni: no, materiPokok, tpTerkait, alokasiJP, mingguMulai, mingguSelesai, keterangan (Reguler/Libur).`;
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ contents:[{parts:[{text: pr}]}] }) });
+                if(!res.ok) throw new Error('API Error'); let txt = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilPROSEM = JSON.parse(txt); localStorage.setItem('hasilPROSEM', JSON.stringify(hasilPROSEM)); 
+                renderHasilProsemTable(); updateIndicators(); 
+                tambahRiwayat('PROSEM', document.getElementById('guru-mapel').value || 'Tanpa Mapel');
+                document.getElementById('result-prosem-container').scrollIntoView();
+            } catch(e) { alert('Error: '+e.message); } finally { checkFormValidityProsem(); document.getElementById('spinner-prosem').classList.add('hidden'); }
+        }
+        if(btnGenerateProsem) btnGenerateProsem.addEventListener('click', prosesGenerateProsem); 
+        if(btnGenerateUlangProsem) btnGenerateUlangProsem.addEventListener('click', prosesGenerateProsem);
+
+        // M6
+        function renderPreviewATPKktp() { if(hasilATP && hasilATP.length) { document.getElementById('kktp-empty-cp').classList.add('hidden'); document.getElementById('preview-atp-kktp-body').innerHTML = hasilATP.map(r=>`<tr><td class="p-2 border-b font-bold w-24">${r.kodeTP||'-'}</td><td class="p-2 border-b">${r.tujuanPembelajaran||'-'}</td></tr>`).join(''); } else document.getElementById('kktp-empty-cp').classList.remove('hidden'); }
+        function checkFormValidityKktp() { btnGenerateKktp.disabled = !document.querySelectorAll('.req-kktp-asesmen:checked').length; }
+        document.querySelectorAll('.req-kktp-asesmen').forEach(e=>e.addEventListener('change', checkFormValidityKktp));
+        function renderHasilKktpTable() {
+            if(hasilKKTP && hasilKKTP.kktp && hasilKKTP.kktp.length) { document.getElementById('result-kktp-container').classList.remove('hidden');
+                document.getElementById('table-kktp-body').innerHTML = hasilKKTP.kktp.map(r=>`<tr><td class="py-2.5 px-3 border-b border-r text-center">${r.no||'-'}</td><td class="py-2.5 px-3 border-b border-r font-bold text-center">${r.kodeTP||'-'}</td><td class="py-2.5 px-3 border-b border-r whitespace-normal">${r.tujuanPembelajaran||'-'}</td><td class="py-2.5 px-3 border-b border-r whitespace-normal">${r.indikator||'-'}</td><td class="py-2.5 px-3 border-b border-r bg-red-50 text-red-900 whitespace-normal text-xs">${r.belumKompeten||'-'}</td><td class="py-2.5 px-3 border-b border-r bg-yellow-50 text-yellow-900 whitespace-normal text-xs">${r.cukupKompeten||'-'}</td><td class="py-2.5 px-3 border-b border-r bg-green-50 text-green-900 whitespace-normal text-xs">${r.kompeten||'-'}</td><td class="py-2.5 px-3 border-b border-r bg-blue-50 text-blue-900 whitespace-normal text-xs">${r.sangatKompeten||'-'}</td><td class="py-2.5 px-3 border-b text-xs italic whitespace-normal">${r.aspekKarakter||'-'}</td></tr>`).join('');
+                if(hasilKKTP.pedomanPenskoran) { document.getElementById('table-kktp-skor-body').innerHTML = (hasilKKTP.pedomanPenskoran.skalaKonversi||[]).map(s=>`<tr><td class="p-2 border-b border-r">${s.level||'-'}</td><td class="p-2 border-b border-r">${s.skalaKualitatif||'-'}</td><td class="p-2 border-b font-bold">${s.skalaKuantitatif||'-'}</td></tr>`).join(''); document.getElementById('kktp-ketuntasan-text').textContent = hasilKKTP.pedomanPenskoran.kriteriaKetuntasan||'-'; }
+            } else document.getElementById('result-kktp-container').classList.add('hidden');
+        }
+        async function prosesGenerateKktp() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            const as = Array.from(document.querySelectorAll('.req-kktp-asesmen:checked')).map(c=>c.value).join(',');
+            btnGenerateKktp.disabled = true; document.getElementById('spinner-kktp').classList.remove('hidden');
+            try {
+                const pr = `ATP: ${JSON.stringify(hasilATP)}. Asesmen: ${as}. Skala: ${document.getElementById('input-kktp-skala').value}. JSON object murni: {kktp: [{no, kodeTP, tujuanPembelajaran, indikator, belumKompeten, cukupKompeten, kompeten, sangatKompeten, aspekKarakter}], pedomanPenskoran: {deskripsi, skalaKonversi: [{level, skalaKualitatif, skalaKuantitatif}], kriteriaKetuntasan}}.`;
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ contents:[{parts:[{text: pr}]}] }) });
+                if(!res.ok) throw new Error('API Error'); let txt = (await res.json()).candidates[0].content.parts[0].text.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                hasilKKTP = JSON.parse(txt); localStorage.setItem('hasilKKTP', JSON.stringify(hasilKKTP)); 
+                renderHasilKktpTable(); updateIndicators(); renderFormRpm(); 
+                tambahRiwayat('KKTP', document.getElementById('guru-mapel').value || 'Tanpa Mapel');
+                document.getElementById('result-kktp-container').scrollIntoView();
+            } catch(e) { alert('Error: '+e.message); } finally { checkFormValidityKktp(); document.getElementById('spinner-kktp').classList.add('hidden'); }
+        }
+        if(btnGenerateKktp) btnGenerateKktp.addEventListener('click', prosesGenerateKktp); 
+        if(btnGenerateUlangKktp) btnGenerateUlangKktp.addEventListener('click', prosesGenerateKktp);
+
+        // M7
+        function renderFormRpm() {
+            if(hasilATP && hasilATP.length && hasilKKTP && hasilKKTP.kktp) { document.getElementById('rpm-empty-cp').classList.add('hidden'); document.getElementById('rpm-tp-container').innerHTML = hasilATP.map(r=>`<label class="flex items-start gap-2 p-2 border-b cursor-pointer hover:bg-slate-50"><input type="checkbox" value="${r.kodeTP}" class="req-rpm-tp mt-0.5"><span><strong>${r.kodeTP}</strong>: ${r.tujuanPembelajaran}</span></label>`).join(''); document.querySelectorAll('.req-rpm-tp').forEach(e=>e.addEventListener('change', checkFormValidityRpm)); renderPertemuanInputs(); } else document.getElementById('rpm-empty-cp').classList.remove('hidden');
+        }
+        function renderPertemuanInputs() { const v = parseInt(document.getElementById('input-rpm-pertemuan').value)||1; let h=''; for(let i=1;i<=v;i++) h+=`<div class="flex gap-3 items-center"><span class="w-24 text-sm font-medium">Pertemuan ${i}</span><input type="text" class="input-rpm-praktik req-rpm w-full px-3 py-1.5 border rounded text-sm outline-none" placeholder="Sintaks/Pendekatan"></div>`; document.getElementById('rpm-praktik-container').innerHTML=h; document.querySelectorAll('.input-rpm-praktik').forEach(e=>e.addEventListener('input', checkFormValidityRpm)); checkFormValidityRpm(); }
+        if(document.getElementById('input-rpm-pertemuan')) document.getElementById('input-rpm-pertemuan').addEventListener('change', renderPertemuanInputs);
+        function checkFormValidityRpm() { let f=true; document.querySelectorAll('.req-rpm').forEach(i=>{if(!i.value) f=false;}); btnGenerateRpm.disabled = !(f && document.querySelectorAll('.req-rpm-tp:checked').length && document.querySelectorAll('.req-rpm-dpl:checked').length && document.querySelectorAll('.req-rpm-panca:checked').length); }
+        document.querySelectorAll('.req-rpm, .req-rpm-dpl, .req-rpm-panca').forEach(e=>{e.addEventListener('input', checkFormValidityRpm); e.addEventListener('change', checkFormValidityRpm);});
+        
+        function renderHasilRpmTable() {
+            if(!hasilRPM) { resultRpmContainer.classList.add('hidden'); return; } resultRpmContainer.classList.remove('hidden'); const h = hasilRPM;
+            const fc = a => (!a||!a.length)?'-':`<div class="flex flex-wrap gap-2 mt-1">`+a.map(i=>`<span class="bg-blue-100 text-xs px-2 py-0.5 rounded font-semibold">✓ ${i}</span>`).join('')+`</div>`;
+            const fa = d => { let r=''; if(d?.memahami?.length) r+=`<div><strong>Memahami:</strong><ol class="list-decimal pl-5">${d.memahami.map(x=>`<li>${x}</li>`).join('')}</ol></div>`; if(d?.mengaplikasikan?.length) r+=`<div><strong>Mengaplikasikan:</strong><ol class="list-decimal pl-5">${d.mengaplikasikan.map(x=>`<li>${x}</li>`).join('')}</ol></div>`; if(d?.merefleksi?.length) r+=`<div><strong>Merefleksi:</strong><ol class="list-decimal pl-5">${d.merefleksi.map(x=>`<li>${x}</li>`).join('')}</ol></div>`; return r||'<p>—</p>'; };
+            const tp = (h.desainPembelajaran?.tujuanPembelajaran||[]).map(t=>`<li>${t}</li>`).join('');
+            
+            // Ambil data form
+            const fSekolah = document.getElementById('input-rpm-sekolah').value || '-';
+            const fMapel = document.getElementById('input-rpm-mapel').value || '-';
+            const fKelas = document.getElementById('input-rpm-kelas').value || '-';
+            const fWaktu = document.getElementById('input-rpm-waktu').value || '-';
+            const fPenyusun = document.getElementById('input-rpm-penyusun').value || '.........................';
+            const fNipPenyusun = document.getElementById('input-rpm-nip-penyusun').value || '.........................';
+            const fKepsek = document.getElementById('input-rpm-kepsek').value || '.........................';
+            const fNipKepsek = document.getElementById('input-rpm-nip-kepsek').value || '.........................';
+
+            document.getElementById('rpm-output-body').innerHTML = `
+                <div class="text-center mb-6 border-b-2 pb-2"><h2 class="text-xl font-bold uppercase">Rencana Pelaksanaan Pembelajaran (RPM)</h2></div>
+                <table class="w-full mb-6 border-collapse border text-sm">
+                    <tbody>
+                        <tr><td class="p-2 border bg-slate-50 font-bold w-1/4">Sekolah</td><td class="p-2 border">${fSekolah}</td><td class="p-2 border bg-slate-50 font-bold w-1/4">Penyusun</td><td class="p-2 border">${fPenyusun}</td></tr>
+                        <tr><td class="p-2 border bg-slate-50 font-bold w-1/4">Mata Pelajaran</td><td class="p-2 border">${fMapel}</td><td class="p-2 border bg-slate-50 font-bold w-1/4">Kelas/Smt</td><td class="p-2 border">${fKelas}</td></tr>
+                        <tr><td class="p-2 border bg-slate-50 font-bold w-1/4">Alokasi Waktu</td><td colspan="3" class="p-2 border">${fWaktu}</td></tr>
+                    </tbody>
+                </table>
+                <h3 class="font-bold bg-slate-800 text-white p-2 mb-3">A. IDENTIFIKASI</h3><div class="space-y-3 px-2 mb-6"><div><strong>1. Kesiapan:</strong> ${h.identifikasi?.kesiapanMurid||'-'}</div><div><strong>2. DPL:</strong> ${fc(h.identifikasi?.dpl)}</div><div><strong>3. Panca Cinta:</strong> ${fc(h.identifikasi?.pancaCinta)}</div><div class="bg-blue-50 p-2 border rounded"><strong>4. Integrasi KBC:</strong> ${h.identifikasi?.materiIntegrasiKBC||'-'}</div></div>
+                <h3 class="font-bold bg-slate-800 text-white p-2 mb-3">B. DESAIN PEMBELAJARAN</h3><div class="space-y-3 px-2 mb-6"><div><strong>1. CP:</strong> <div class="bg-slate-50 p-2 border rounded">${h.desainPembelajaran?.cp||'-'}</div></div><div><strong>2. Lintas Disiplin:</strong> ${h.desainPembelajaran?.lintasDisiplin||'-'}</div><div><strong>3. TP:</strong> <ul class="list-disc pl-5">${tp}</ul></div><div><strong>4. Topik:</strong> ${h.desainPembelajaran?.topikPembelajaran||'-'}</div><table class="w-full text-sm border-collapse border mt-2"><tbody><tr><td class="p-2 border bg-slate-50 font-bold w-1/3">Praktik Pedagogis</td><td class="p-2 border">${h.desainPembelajaran?.kerangkaPembelajaran?.praktikPedagogis||'-'}</td></tr><tr><td class="p-2 border bg-slate-50 font-bold w-1/3">Kemitraan</td><td class="p-2 border">${h.desainPembelajaran?.kerangkaPembelajaran?.kemitraanPembelajaran||'-'}</td></tr><tr><td class="p-2 border bg-slate-50 font-bold w-1/3">Lingkungan</td><td class="p-2 border">${h.desainPembelajaran?.kerangkaPembelajaran?.lingkunganPembelajaran||'-'}</td></tr><tr><td class="p-2 border bg-slate-50 font-bold w-1/3">Pemanfaatan Digital</td><td class="p-2 border">${h.desainPembelajaran?.kerangkaPembelajaran?.pemanfaatanDigital||'-'}</td></tr></tbody></table></div>
+                <h3 class="font-bold bg-slate-800 text-white p-2 mb-3">C. PENGALAMAN BELAJAR</h3><div class="space-y-4 px-2 mb-6"><div class="border rounded"><div class="font-bold bg-blue-100 p-2 border-b">1. Awal</div><div class="p-3 space-y-2">${fa(h.pengalamanBelajar?.awal)}</div></div><div class="border rounded"><div class="font-bold bg-green-100 p-2 border-b">2. Inti</div><div class="p-3 space-y-2">${fa(h.pengalamanBelajar?.inti)}</div></div><div class="border rounded"><div class="font-bold bg-purple-100 p-2 border-b">3. Penutup</div><div class="p-3 space-y-2">${fa(h.pengalamanBelajar?.penutup)}</div></div></div>
+                <h3 class="font-bold bg-slate-800 text-white p-2 mb-3">D. ASESMEN PEMBELAJARAN</h3><div class="space-y-2 px-2 mb-10"><div class="bg-slate-50 p-2 border rounded"><strong>Awal:</strong> ${h.asesmen?.awal||'-'}</div><div class="bg-slate-50 p-2 border rounded"><strong>Proses:</strong> ${h.asesmen?.proses||'-'}</div><div class="bg-slate-50 p-2 border rounded"><strong>Akhir:</strong> ${h.asesmen?.akhir||'-'}</div></div>
+                
+                <div class="mt-12 flex justify-between px-8 text-sm text-center">
+                    <div>
+                        <p class="mb-20">Mengetahui,<br>Kepala ${fSekolah}</p>
+                        <p class="font-bold underline">${fKepsek}</p>
+                        <p>NIP. ${fNipKepsek}</p>
+                    </div>
+                    <div>
+                        <p class="mb-20">....................., ..........................<br>Guru Mata Pelajaran</p>
+                        <p class="font-bold underline">${fPenyusun}</p>
+                        <p>NIP. ${fNipPenyusun}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        async function prosesGenerateRpm() {
+            const api = localStorage.getItem('geminiApiKey'); if(!api) return alert('API Key kosong');
+            const tpSel = Array.from(document.querySelectorAll('.req-rpm-tp:checked')).map(c=>c.value);
+            const dTp = hasilATP.filter(a=>tpSel.includes(a.kodeTP)); const dKk = (hasilKKTP&&hasilKKTP.kktp)?hasilKKTP.kktp.filter(k=>tpSel.includes(k.kodeTP)):[];
+            const dId = { penyusun: document.getElementById('input-rpm-penyusun').value, sekolah: document.getElementById('input-rpm-sekolah').value, mapel: document.getElementById('input-rpm-mapel').value, kelas: document.getElementById('input-rpm-kelas').value, waktu: document.getElementById('input-rpm-waktu').value };
+            const dDpl = Array.from(document.querySelectorAll('.req-rpm-dpl:checked')).map(c=>c.value); const dPan = Array.from(document.querySelectorAll('.req-rpm-panca:checked')).map(c=>c.value);
+            let prak = []; document.querySelectorAll('.input-rpm-praktik').forEach((e,i)=>prak.push({pert:i+1, pr:e.value}));
+
+            btnGenerateRpm.disabled = true; document.getElementById('spinner-rpp').classList.remove('hidden');
+            
+            try {
+                const prompt = `Buatkan RPM dengan data: TP terpilih ${JSON.stringify(dTp)}, KKTP terkait ${JSON.stringify(dKk)}, Identitas ${JSON.stringify(dId)}, DPL terpilih ${JSON.stringify(dDpl)}, Topik Panca Cinta terpilih ${JSON.stringify(dPan)}, Praktik Pedagogis per pertemuan ${JSON.stringify(prak)}. Susun PERSIS dalam 4 komponen: A. IDENTIFIKASI (Kesiapan Murid, DPL, Topik Panca Cinta, Materi Integrasi KBC), B. DESAIN PEMBELAJARAN (CP, Lintas Disiplin Ilmu, Tujuan Pembelajaran, Topik Pembelajaran, Kerangka Pembelajaran: praktikPedagogis, kemitraanPembelajaran, lingkunganPembelajaran, pemanfaatanDigital), C. PENGALAMAN BELAJAR (Untuk Awal, Inti, Penutup, uraikan memahami, mengaplikasikan, merefleksi), D. ASESMEN (Awal, Proses, Akhir). Kembalikan JSON object murni: {identifikasi:{kesiapanMurid,dpl:[],pancaCinta:[],materiIntegrasiKBC},desainPembelajaran:{cp,lintasDisiplin,tujuanPembelajaran:[],topikPembelajaran,kerangkaPembelajaran:{praktikPedagogis,kemitraanPembelajaran,lingkunganPembelajaran,pemanfaatanDigital}},pengalamanBelajar:{awal:{memahami:[],mengaplikasikan:[],merefleksi:[]},inti:{memahami:[],mengaplikasikan:[],merefleksi:[]},penutup:{memahami:[],mengaplikasikan:[],merefleksi:[]}},asesmen:{awal,proses,akhir}}.`;
+                
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + api, { 
+                    method: 'POST', headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({ contents:[{parts:[{text: prompt}]}] }) 
+                });
+                if(!res.ok) throw new Error('Gagal terhubung ke API Gemini');
+                
+                let textResult = (await res.json()).candidates?.[0]?.content?.parts?.[0]?.text;
+                if(!textResult) throw new Error('Format response kosong.');
+                textResult = textResult.replace(/^\s*[\`]{3}(?:json)?/im, '').replace(/[\`]{3}\s*$/m, '').trim();
+                
+                try {
+                    hasilRPM = JSON.parse(textResult);
+                } catch(pe) {
+                    if(textResult.length > 3000 && !textResult.trim().endsWith('}')) throw new Error('Output AI terpotong karena melebihi batas. Kurangi jumlah TP atau klik Generate Ulang.');
+                    throw pe;
+                }
+                
+                localStorage.setItem('hasilRPM', JSON.stringify(hasilRPM));
+                renderHasilRpmTable(); updateIndicators(); 
+                tambahRiwayat('Modul RPM', document.getElementById('input-rpm-mapel').value || 'Tanpa Mapel');
+                resultRpmContainer.scrollIntoView({behavior:'smooth'});
+                
+            } catch(e) { rpmError.innerHTML = '<strong>Gagal generate:</strong> ' + e.message; rpmError.classList.remove('hidden'); }
+            finally { checkFormValidityRpm(); document.getElementById('spinner-rpp').classList.add('hidden'); }
+        }
+        
+        if(btnGenerateRpm) btnGenerateRpm.addEventListener('click', prosesGenerateRpm); 
+        if(btnGenerateUlangRpm) btnGenerateUlangRpm.addEventListener('click', prosesGenerateRpm);
+
+        checkSession();
+    </script>
+</body>
+</html>
